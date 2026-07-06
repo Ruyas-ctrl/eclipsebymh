@@ -506,7 +506,6 @@
   </div>
   <div class="cart-foot" id="cartFoot" style="display:none;">
     <div class="cart-subtotal"><span>Subtotal</span><span id="cartSubtotal">Rs. 0.00</span></div>
-    <button class="btn btn-primary" id="whatsappCheckoutBtn">Proceed to WhatsApp Checkout ➔</button>
   </div>
 </div>
 
@@ -659,9 +658,9 @@
 (function(){
   "use strict";
 
-  // ⚠️ CONFIGURATION: Enter your real brand phone number here! 
-  // Code format: Country Code first (92 for Pakistan), no spaces, no +, no zero.
-  var WHATSAPP_PHONE_NUMBER = "923XXXXXXXXX";
+  // ⚠️ CONFIGURATION: Put your phone number below!
+  // Use country code (92), then your number. NO spaces, dashes, or + signs.
+  var WHATSAPP_PHONE_NUMBER = "923425858425";
 
   // ---------- Product data ----------
   var products = [
@@ -780,29 +779,68 @@
 
     if(ids.length === 0){
       cartBody.innerHTML = '<div class="cart-empty"><div class="ring">✦</div><p>Your cart is empty.<br>Start exploring the eclipse.</p></div>';
+      var oldBtn = document.getElementById('whatsappCheckoutBtn');
+      if(oldBtn) oldBtn.remove();
       cartFoot.style.display = 'none';
       return;
     }
 
     cartFoot.style.display = 'block';
     cartSubtotal.textContent = fmt(subtotal);
-    cartBody.innerHTML = ids.map(function(id){
+    
+    // 🎨 RENDER Dynamic Purple & Pink styled cart items
+    let cartHTML = '<div style="font-family: \'Manrope\', sans-serif; padding: 4px; color: #2b1033;">';
+    cartHTML += '<ul style="list-style: none; padding: 0; margin: 0;">';
+    
+    ids.forEach(function(id){
       var item = cart[id];
-      return '' +
-      '<div class="cart-item">' +
-        '<img src="'+item.img+'" alt="'+item.name+'">' +
-        '<div>' +
-          '<div class="name">'+item.name+'</div>' +
-          '<div class="price">'+fmt(item.price)+'</div>' +
-          '<div class="qty-row">' +
-            '<button data-dec="'+id+'" aria-label="Decrease quantity">−</button>' +
-            '<span>'+item.qty+'</span>' +
-            '<button data-inc="'+id+'" aria-label="Increase quantity">+</button>' +
-          '</div>' +
-        '</div>' +
-        '<button class="cart-item-remove" data-remove="'+id+'">Remove</button>' +
-      '</div>';
-    }).join('');
+      var itemTotal = item.price * item.qty;
+      cartHTML += `
+      <li style="margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid #f0d9ec; display: flex; justify-content: space-between; align-items: center;">
+          <div style="display: flex; flex-direction: column; gap: 2px;">
+              <span style="font-weight: 600; font-size: 0.92rem; color: #3c1263;">${item.name}</span>
+              <div style="display: flex; align-items: center; gap: 8px; margin-top: 4px;">
+                <button data-dec="${id}" style="width:20px; height:20px; border-radius:50%; background:#f4e9fb; font-weight:bold; font-size:12px;">−</button>
+                <span style="font-size: 0.85rem; color: #2b1033; font-weight: 600;">${item.qty}</span>
+                <button data-inc="${id}" style="width:20px; height:20px; border-radius:50%; background:#f4e9fb; font-weight:bold; font-size:12px;">+</button>
+              </div>
+          </div>
+          <div style="display: flex; align-items: center; gap: 12px;">
+            <span style="font-family: 'Fraunces', serif; font-weight: 600; font-size: 0.95rem; color: #e23fa0;">Rs. ${itemTotal.toLocaleString()}</span>
+            <button data-remove="${id}" style="color: #c98ab0; font-size: 11px; font-weight: bold; text-transform: uppercase;">✕</button>
+          </div>
+      </li>`;
+    });
+    
+    cartHTML += '</ul>';
+    
+    // Add classy gradient checkout button right here
+    var oldBtn = document.getElementById('whatsappCheckoutBtn');
+    if(!oldBtn) {
+      var btnHTML = `<button id="whatsappCheckoutBtn" style="width: 100%; background: linear-gradient(135deg, #6a2ca0 0%, #e23fa0 100%); color: #fff; padding: 14px; border: none; border-radius: 100px; margin-top: 24px; cursor: pointer; font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 0.88rem; letter-spacing: 0.03em; text-transform: uppercase; box-shadow: 0 8px 24px -8px rgba(106, 44, 160, 0.4); display: block;">Proceed to WhatsApp Checkout ➔</button>`;
+      cartFoot.insertAdjacentHTML('beforeend', btnHTML);
+      
+      document.getElementById('whatsappCheckoutBtn').addEventListener('click', function(){
+        var textMessage = "✨ *NEW ORDER - ECLIPSE BY MS* ✨\n\n";
+        var runningTotal = 0;
+        Object.keys(cart).forEach(function(id){
+          var item = cart[id];
+          var itemTotal = item.price * item.qty;
+          runningTotal += itemTotal;
+          textMessage += "🛍️ *" + item.qty + "x* " + item.name + " — (Rs. " + itemTotal.toLocaleString('en-PK') + ")\n";
+        });
+        textMessage += "\n📦 *Subtotal:* Rs. " + runningTotal.toLocaleString('en-PK');
+        if (runningTotal >= 5000) {
+          textMessage += "\n🚚 *Shipping:* FREE SHIPPING ORDER ✦";
+        } else {
+          textMessage += "\n🚚 *Shipping:* Standard Shipping Charges Apply";
+        }
+        textMessage += "\n\n Please check item availability and send payment details (EasyPaisa/Bank Transfer) to process my order.";
+        window.open("https://wa.me/" + WHATSAPP_PHONE_NUMBER + "?text=" + encodeURIComponent(textMessage), '_blank');
+      });
+    }
+    
+    cartBody.innerHTML = cartHTML + '</div>';
   }
 
   function addToCart(id){
@@ -836,42 +874,6 @@
     }
     if(rem){ delete cart[rem.getAttribute('data-remove')]; renderCart(); }
   });
-
-  // ---------- 🟢 NEW: FUNCTIONAL WHATSAPP EXPORT CHECKOUT ----------
-  var checkoutBtn = document.getElementById('whatsappCheckoutBtn');
-  if(checkoutBtn) {
-    checkoutBtn.addEventListener('click', function(){
-      var ids = Object.keys(cart);
-      if(ids.length === 0) {
-        alert("Your cart is empty!");
-        return;
-      }
-
-      var textMessage = "✨ *NEW ORDER - ECLIPSE BY MS* ✨\n\n";
-      var runningTotal = 0;
-
-      ids.forEach(function(id){
-        var item = cart[id];
-        var itemTotal = item.price * item.qty;
-        runningTotal += itemTotal;
-        textMessage += "🛍️ *" + item.qty + "x* " + item.name + " — (Rs. " + itemTotal.toLocaleString('en-PK') + ")\n";
-      });
-
-      textMessage += "\n📦 *Subtotal:* Rs. " + runningTotal.toLocaleString('en-PK');
-
-      // Matching Free Shipping rule banner over Rs. 5,000 threshold
-      if (runningTotal >= 5000) {
-        textMessage += "\n🚚 *Shipping:* FREE SHIPPING ORDER ✦";
-      } else {
-        textMessage += "\n🚚 *Shipping:* Standard Shipping Charges Apply";
-      }
-
-      textMessage += "\n\n Please check item availability and send payment details (EasyPaisa/Bank Transfer) to process my order.";
-
-      var finalURL = "https://wa.me/" + +92 342 5858425 + "?text=" + encodeURIComponent(textMessage);
-      window.open(finalURL, '_blank');
-    });
-  }
 
 })();
 </script>
