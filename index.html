@@ -841,5 +841,119 @@
 
 })();
 </script>
-</body>
+                                                                          
+<script>
+// 1. CONFIGURATION: Change this to your real WhatsApp number!
+// Use your country code first (92 for Pakistan), with NO spaces, dashes, or + signs.
+const MY_WHATSAPP_NUMBER = "923XXXXXXXXX"; 
+
+// 2. THE SHOPPING CART ARRAY
+let shoppingCart = [];
+
+// 3. THE "ADD TO CART" FUNCTION
+// Call this function from any button on your site. Example: onclick="addItem('Orbit Armcuff', 1200)"
+function addToCart(itemName, itemPrice) {
+    // Check if item already exists in cart
+    const foundItem = shoppingCart.find(product => product.name === itemName);
+    
+    if (foundItem) {
+        foundItem.quantity += 1; // Increase quantity if already there
+    } else {
+        shoppingCart.push({ name: itemName, price: Number(itemPrice), quantity: 1 }); // Add new item
+    }
+    
+    // Refresh the visual cart drawer on screen
+    renderCart();
+}
+
+// 4. THE VISUAL CART GENERATOR
+function renderCart() {
+    // Find the cart containers in your existing HTML structure
+    const cartBody = document.querySelector('[aria-hidden="true"] div:nth-child(2)'); 
+    const subtotalContainer = document.querySelector('[aria-hidden="true"] div span:last-child');
+    
+    if (!cartBody) return; // Safety check in case the drawer class isn't found
+
+    // If the cart is empty, show the original placeholder design
+    if (shoppingCart.length === 0) {
+        cartBody.innerHTML = `
+            <div style="text-align: center; padding: 40px 20px; color: #666;">
+                <div style="font-size: 24px; margin-bottom: 10px;">✦</div>
+                <p>Your cart is empty.<br>Start exploring the eclipse.</p>
+            </div>`;
+        if (subtotalContainer) subtotalContainer.innerText = "Rs. 0.00";
+        return;
+    }
+    
+    // If there are items, build the dynamic cart display list
+    let htmlOutput = '<div style="padding: 15px; font-family: sans-serif; color: #000;">';
+    let runningTotal = 0;
+    
+    shoppingCart.forEach((product, index) => {
+        const productTotal = product.price * product.quantity;
+        runningTotal += productTotal;
+        
+        htmlOutput += `
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; border-bottom: 1px solid #eee; padding-bottom: 10px;">
+                <div>
+                    <strong style="display:block; font-size: 14px;">${product.name}</strong>
+                    <span style="font-size: 12px; color: #555;">Rs. ${product.price.toLocaleString()} x ${product.quantity}</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <span style="font-weight: bold; font-size: 14px;">Rs. ${productTotal.toLocaleString()}</span>
+                    <button onclick="removeFromCart(${index})" style="background: none; border: none; color: #ff4d4d; cursor: pointer; font-size: 12px;">✕</button>
+                </div>
+            </div>`;
+    });
+    
+    // Add the checkout button to the bottom of the list
+    htmlOutput += `
+        <button onclick="checkoutViaWhatsApp()" style="width: 100%; background: #000; color: #fff; border: 1px solid #000; padding: 14px; font-size: 14px; font-weight: bold; text-transform: uppercase; letter-spacing: 1px; margin-top: 15px; cursor: pointer; transition: all 0.2s ease;">
+            Proceed to WhatsApp Checkout ➔
+        </button>
+    </div>`;
+    
+    // Inject our built list and update the total price
+    cartBody.innerHTML = htmlOutput;
+    if (subtotalContainer) subtotalContainer.innerText = "Rs. " + runningTotal.toLocaleString();
+}
+
+// 5. REMOVE ITEM FUNCTION
+function removeFromCart(itemIndex) {
+    shoppingCart.splice(itemIndex, 1); // Remove item from array
+    renderCart(); // Redraw cart
+}
+
+// 6. WHATSAPP CLICK HANDLER
+function checkoutViaWhatsApp() {
+    if (shoppingCart.length === 0) return alert("Your cart is empty!");
+    
+    // Format the text message text nicely
+    let textMessage = "✨ *NEW ORDER - ECLIPSE BY MS* ✨\n\n";
+    let orderTotal = 0;
+    
+    shoppingCart.forEach(product => {
+        const productTotal = product.price * product.quantity;
+        orderTotal += productTotal;
+        textMessage += `🛍️ *${product.quantity}x* ${product.name} — (Rs. ${productTotal.toLocaleString()})\n`;
+    });
+    
+    textMessage += `\n📦 *Subtotal:* Rs. ${orderTotal.toLocaleString()}`;
+    
+    // Free shipping banner logic matching your site banner (Rs. 5,000 threshold)
+    if (orderTotal >= 5000) {
+        textMessage += `\n🚚 *Shipping:* FREE SHIPPING ORDER ✦`;
+    } else {
+        textMessage += `\n🚚 *Shipping:* Standard Shipping Charges Apply`;
+    }
+    
+    textMessage += `\n\n Please check item availability and send payment details (EasyPaisa/Bank Transfer) to process my order.`;
+    
+    // Clean string formatting for web URLs
+    const targetURL = `https://wa.me/${MY_WHATSAPP_NUMBER}?text=${encodeURIComponent(textMessage)}`;
+    
+    // Open the user's WhatsApp program instantly
+    window.open(targetURL, '_blank');
+}
+</script> </body>
 </html>
