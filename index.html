@@ -364,7 +364,7 @@
   }
   .newsletter-form button:hover{background:#000; transform:translateY(-2px);}
 
-  footer{background:var(--purple-ink); color:rgba(255,255,255,.72); padding:64px 0 28px; margin-top:60px;}
+  var(--purple-ink); color:rgba(255,255,255,.72); padding:64px 0 28px; margin-top:60px;}
   .footer-grid{display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:36px; margin-bottom:44px;}
   .footer-logo{font-family:'Fraunces',serif; font-style:italic; color:#fff; font-size:1.3rem; margin-bottom:14px;}
   .footer-grid p{font-size:.88rem; line-height:1.6; max-width:280px;}
@@ -473,8 +473,6 @@
   </div>
   <div class="cart-foot" id="cartFoot" style="display:none;">
     <div class="cart-subtotal"><span>Subtotal</span><span id="cartSubtotal">Rs. 0.00</span></div>
-    
-    <!-- Paste this line right here -->
     <div style="background: #f9f9f9; padding: 10px; margin: 12px 0; border-radius: 6px; font-size: 0.85rem; text-align: center; border: 1px dashed #ccc; color: #333; clear: both;">📦 <strong>Cash on Delivery (COD)</strong> available across Pakistan!</div>
   </div>
 </div>
@@ -561,45 +559,14 @@
     </div>
   </section>
 
-  <<section id="products">
-  <div class="container section-head">
-    <h2>Featured pieces</h2>
-    <a href="#" class="see-all">See full catalog →</a>
-  </div>
-  
-  <div class="grid" id="productGrid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; padding: 20px 0;">
+  <section id="products">
+    <div class="container section-head">
+      <h2>Featured pieces</h2>
+      <a href="#" class="see-all">See full catalog →</a>
+    </div>
     
-    <!-- PRODUCT 1: Orbit Arm Cuff -->
-    <div class="product-card" style="border: 1px solid #eee; padding: 15px; border-radius: 8px; text-align: center; background: #fff;">
-      <img alt="Orbit Arm Cuff" src="https://eclipsebyms.com/cdn/shop/files/0F2B7AC8-9E0A-4CCD-9B0F-16BB2CAEED77.jpg?v=1782044628&width=400" style="width: 100%; height: auto; border-radius: 4px;">
-      <h3 style="margin: 10px 0 5px 0; font-size: 1.2rem;">Orbit Arm Cuff</h3>
-      <p style="color: #666; margin: 0 0 10px 0;">Rs. 1,800</p>
-      <!-- Connected to your real cart system -->
-      <button onclick="addToCart('Orbit Arm Cuff', 1800, 'https://eclipsebyms.com/cdn/shop/files/0F2B7AC8-9E0A-4CCD-9B0F-16BB2CAEED77.jpg?v=1782044628&width=400')" class="btn btn-primary" style="width: 100%; padding: 10px; cursor: pointer;">Add to Cart</button>
-    </div>
-
-    <!-- PRODUCT 2: Celestial Bag Pin -->
-    <div class="product-card" style="border: 1px solid #eee; padding: 15px; border-radius: 8px; text-align: center; background: #fff;">
-      <img alt="Celestial Bag Pin" src="https://eclipsebyms.com/cdn/shop/files/93B3D48E-F2D3-4262-BDC9-56F63A98A599.jpg?v=1772128560&width=400" style="width: 100%; height: auto; border-radius: 4px;">
-      <h3 style="margin: 10px 0 5px 0; font-size: 1.2rem;">Celestial Bag Pin</h3>
-      <p style="color: #666; margin: 0 0 10px 0;">Rs. 1,200</p>
-      <!-- Connected to your real cart system -->
-      <button onclick="addToCart('Celestial Bag Pin', 1200, 'https://eclipsebyms.com/cdn/shop/files/93B3D48E-F2D3-4262-BDC9-56F63A98A599.jpg?v=1772128560&width=400')" class="btn btn-primary" style="width: 100%; padding: 10px; cursor: pointer;">Add to Cart</button>
-    </div>
-
-  </div>
-</section>
-
-    <!-- PRODUCT 2 -->
-    <div class="product-card" style="border: 1px solid #eee; padding: 15px; border-radius: 8px; text-align: center;">
-      <img alt="Celestial Bag Pin" src="https://eclipsebyms.com/cdn/shop/files/93B3D48E-F2D3-4262-BDC9-56F63A98A599.jpg?v=1772128560&width=400" style="width: 100%; height: auto; border-radius: 4px;">
-      <h3 style="margin: 10px 0 5px 0; font-size: 1.2rem;">Celestial Bag Pin</h3>
-      <p style="color: #666; margin: 0 0 10px 0;">Rs. 1,200</p>
-      <button onclick="alert('Added to cart!')" style="background: #000; color: #fff; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer; width: 100%;">Add to Cart</button>
-    </div>
-
-  </div>
-</section>
+    <div class="grid" id="productGrid"></div>
+  </section>
 
   <section style="padding-top:20px;">
     <div class="newsletter">
@@ -660,215 +627,104 @@
 (function(){
   "use strict";
 
-  // ⚠️ CONFIGURATION: Put your phone number below!
-  // Use country code (92), then your number. NO spaces, dashes, or + signs.
   var WHATSAPP_PHONE_NUMBER = "923425858425";
 
   var products = [
     {id:'lily-butterfly', name:'Lily butterfly armcuff', price:1600, img:'https://eclipsebyms.com/cdn/shop/files/C616A6F5-8FA8-4196-AA2C-17EA030B84B9.jpg?v=1782810113&width=500'},
     {id:'orbit', name:'Orbit armcuff', price:1000, img:'https://eclipsebyms.com/cdn/shop/files/0F2B7AC8-9E0A-4CCD-9B0F-16BB2CAEED77.jpg?v=1782044628&width=500'},
-    {id:'pink-crystal-butterfly', name:'Pink crystal butterfly armcuff', price:1750, img:'https://eclipsebyms.com/cdn/shop/files/6542AF2D-AFE1-45E2-92CD-632A4417218A.jpg?v=1777803941&width=500'},
-    {id:'wisteria-earrings', name:'Wisteria earrings', price:900, img:'https://eclipsebyms.com/cdn/shop/files/0FC80C13-B19F-4307-93C9-39D91DE4EAA0.jpg?v=1781357978&width=500'},
-    {id:'8ball-bookmark', name:'8 ball bookmark', price:700, img:'https://eclipsebyms.com/cdn/shop/files/b6a7a87e127b9a5ab85e81a445e48a17.jpg?v=1770204679&width=500'},
-    {id:'8ball-keychain', name:'8 ball keychain', price:650, img:'https://eclipsebyms.com/cdn/shop/files/a5a168b801ada6ac414377803dd99b8a.jpg?v=1770141525&width=500'},
-    {id:'8ball-keychain-chain', name:'8 ball keychain (chain)', price:650, img:'https://eclipsebyms.com/cdn/shop/files/b177f21e990ffa74ccc3818dad6ddd4e.jpg?v=1770141456&width=500'},
-    {id:'8ball-phone-charm', name:'8 ball phone charm', price:450, img:'https://eclipsebyms.com/cdn/shop/files/78b1c1b06151f5e0b70a381ec281c6c2.jpg?v=1770140011&width=500'}
+    {id:'pink-crystal-butterfly', name:'Pink crystal butterfly', price:1200, img:'https://eclipsebyms.com/cdn/shop/files/93B3D48E-F2D3-4262-BDC9-56F63A98A599.jpg?v=1772128560&width=500'}
   ];
 
-  function fmt(n){ return 'Rs. ' + n.toLocaleString('en-PK', {minimumFractionDigits:2}); }
+  var cart = [];
 
-  var grid = document.getElementById('productGrid');
-  grid.innerHTML = products.map(function(p, i){
-    return '' +
-    '<div class="card reveal" style="transition-delay:'+ (i%4)*70 +'ms">' +
-      '<div class="card-media">' +
-        '<img src="'+p.img+'" alt="'+p.name+'" loading="lazy" decoding="async" width="500" height="525">' +
-        '<button class="wishlist" data-wish aria-label="Save to wishlist">' +
-          '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--purple)" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8Z"/></svg>' +
-        '</button>' +
-      '</div>' +
-      '<div class="card-body">' +
-        '<div class="name">'+p.name+'</div>' +
-        '<div class="price">'+fmt(p.price)+'</div>' +
-        '<button class="add-btn" data-add="'+p.id+'">Add to cart</button>' +
-      '</div>' +
-    '</div>';
-  }).join('');
-
-  grid.addEventListener('click', function(e){
-    var w = e.target.closest('[data-wish]');
-    if(w){ w.classList.toggle('active'); }
-  });
-
-  var revealEls = document.querySelectorAll('.reveal');
-  if('IntersectionObserver' in window){
-    var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(en){
-        if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
-      });
-    }, {threshold:.12});
-    revealEls.forEach(function(el){ io.observe(el); });
-  } else {
-    revealEls.forEach(function(el){ el.classList.add('in'); });
+  function init(){
+    renderProducts();
+    setupEventListeners();
+    updateCartUI();
   }
 
-  var header = document.getElementById('siteHeader');
-  var sentinel = document.querySelector('.announce');
-  if('IntersectionObserver' in window && sentinel){
-    var hio = new IntersectionObserver(function(entries){
-      header.classList.toggle('scrolled', !entries[0].isIntersecting);
-    }, {threshold:0});
-    hio.observe(sentinel);
+  function renderProducts(){
+    var grid = document.getElementById('productGrid');
+    if(!grid) return;
+    grid.innerHTML = products.map(function(p){
+      return '<div class="card reveal"><div class="card-media"><img src="'+p.img+'" alt="'+p.name+'" loading="lazy"></div><div class="card-body"><div class="name">'+p.name+'</div><div class="price">Rs. '+p.price.toLocaleString()+'</div><button class="add-btn" data-id="'+p.id+'">Add to cart</button></div></div>';
+    }).join('');
   }
 
-  var menuBtn = document.getElementById('menuBtn');
-  var menuDrawer = document.getElementById('menuDrawer');
-  var menuClose = document.getElementById('menuClose');
-  var cartBtn = document.getElementById('cartBtn');
-  var cartDrawer = document.getElementById('cartDrawer');
-  var cartClose = document.getElementById('cartClose');
-  var scrim = document.getElementById('scrim');
-
-  function openDrawer(drawer, opener){
-    drawer.classList.add('open');
-    drawer.setAttribute('aria-hidden', 'false');
-    scrim.classList.add('show');
-    if(opener) opener.setAttribute('aria-expanded', 'true');
-    document.body.style.overflow = 'hidden';
-  }
-  function closeDrawers(){
-    menuDrawer.classList.remove('open');
-    cartDrawer.classList.remove('open');
-    menuDrawer.setAttribute('aria-hidden', 'true');
-    cartDrawer.setAttribute('aria-hidden', 'true');
-    scrim.classList.remove('show');
-    menuBtn.classList.remove('active');
-    menuBtn.setAttribute('aria-expanded', 'false');
-    document.body.style.overflow = '';
-  }
-
-  menuBtn.addEventListener('click', function(){
-    menuBtn.classList.add('active');
-    openDrawer(menuDrawer, menuBtn);
-  });
-  cartBtn.addEventListener('click', function(){ openDrawer(cartDrawer); });
-  menuClose.addEventListener('click', closeDrawers);
-  cartClose.addEventListener('click', closeDrawers);
-  scrim.addEventListener('click', closeDrawers);
-  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeDrawers(); });
-  menuDrawer.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', closeDrawers); });
-
-  var cart = {};
-  var cartBody = document.getElementById('cartBody');
-  var cartFoot = document.getElementById('cartFoot');
-  var cartCount = document.getElementById('cartCount');
-  var cartSubtotal = document.getElementById('cartSubtotal');
-
-  function renderCart(){
-    var ids = Object.keys(cart);
-    var totalQty = 0, subtotal = 0;
-    ids.forEach(function(id){ totalQty += cart[id].qty; subtotal += cart[id].qty * cart[id].price; });
-
-    cartCount.textContent = totalQty;
-    cartCount.classList.remove('bump'); void cartCount.offsetWidth; cartCount.classList.add('bump');
-
-    if(ids.length === 0){
-      cartBody.innerHTML = '<div class="cart-empty"><div class="ring">✦</div><p>Your cart is empty.<br>Start exploring the eclipse.</p></div>';
-      var existingBtn = document.getElementById('whatsappCheckoutBtn');
-      if(existingBtn) existingBtn.remove();
-      cartFoot.style.display = 'none';
-      return;
-    }
-
-    cartFoot.style.display = 'block';
-    cartSubtotal.textContent = fmt(subtotal);
-
-    var cartHTML = '<div style="font-family: \'Manrope\', sans-serif; padding: 4px; color: #2b1033;">';
-    cartHTML += '<ul style="list-style: none; padding: 0; margin: 0;">';
-
-    ids.forEach(function(id){
-      var item = cart[id];
-      var itemTotal = item.price * item.qty;
-      cartHTML += '' +
-      '<li style="margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid #f0d9ec; display: flex; justify-content: space-between; align-items: center;">' +
-          '<div style="display: flex; flex-direction: column; gap: 2px;">' +
-              '<span style="font-weight: 600; font-size: 0.92rem; color: #3c1263;">'+item.name+'</span>' +
-              '<div style="display: flex; align-items: center; gap: 8px; margin-top: 4px;">' +
-                '<button data-dec="'+id+'" style="width:20px; height:20px; border-radius:50%; background:#f4e9fb; font-weight:bold; font-size:12px;">−</button>' +
-                '<span style="font-size: 0.85rem; color: #2b1033; font-weight: 600;">'+item.qty+'</span>' +
-                '<button data-inc="'+id+'" style="width:20px; height:20px; border-radius:50%; background:#f4e9fb; font-weight:bold; font-size:12px;">+</button>' +
-              '</div>' +
-          '</div>' +
-          '<div style="display: flex; align-items: center; gap: 12px;">' +
-            '<span style="font-family: \'Fraunces\', serif; font-weight: 600; font-size: 0.95rem; color: #e23fa0;">Rs. '+itemTotal.toLocaleString('en-PK')+'</span>' +
-            '<button data-remove="'+id+'" style="color: #c98ab0; font-size: 11px; font-weight: bold; text-transform: uppercase;">✕</button>' +
-          '</div>' +
-      '</li>';
+  function setupEventListeners(){
+    document.addEventListener('click', function(e){
+      if(e.target && e.target.classList.contains('add-btn')){
+        var id = e.target.getAttribute('data-id');
+        addToCart(id);
+      }
     });
 
-    cartHTML += '</ul>';
+    var menuBtn = document.getElementById('menuBtn');
+    var menuDrawer = document.getElementById('menuDrawer');
+    var menuClose = document.getElementById('menuClose');
+    var cartBtn = document.getElementById('cartBtn');
+    var cartDrawer = document.getElementById('cartDrawer');
+    var cartClose = document.getElementById('cartClose');
+    var scrim = document.getElementById('scrim');
 
-    var existingBtn = document.getElementById('whatsappCheckoutBtn');
-    if(!existingBtn){
-      var btnHTML = '<button id="whatsappCheckoutBtn" style="width: 100%; background: linear-gradient(135deg, #6a2ca0 0%, #e23fa0 100%); color: #fff; padding: 14px; border: none; border-radius: 100px; margin-top: 24px; cursor: pointer; font-family: \'Manrope\', sans-serif; font-weight: 700; font-size: 0.88rem; letter-spacing: 0.03em; text-transform: uppercase; box-shadow: 0 8px 24px -8px rgba(106, 44, 160, 0.4); display: block;">Proceed to WhatsApp Checkout ➔</button>';
-      cartFoot.insertAdjacentHTML('beforeend', btnHTML);
-
-      document.getElementById('whatsappCheckoutBtn').addEventListener('click', function(){
-        var textMessage = "✨ *NEW ORDER - ECLIPSE BY MS* ✨\n\n";
-        var runningTotal = 0;
-        Object.keys(cart).forEach(function(id){
-          var item = cart[id];
-          var lineTotal = item.price * item.qty;
-          runningTotal += lineTotal;
-          textMessage += "🛍️ *" + item.qty + "x* " + item.name + " — (Rs. " + lineTotal.toLocaleString('en-PK') + ")\n";
-        });
-        textMessage += "\n📦 *Subtotal:* Rs. " + runningTotal.toLocaleString('en-PK');
-        if (runningTotal >= 5000) {
-          textMessage += "\n🚚 *Shipping:* FREE SHIPPING ORDER ✦";
-        } else {
-          textMessage += "\n🚚 *Shipping:* Standard shipping charges apply";
-        }
-        textMessage += "\n\nPlease check item availability and send payment details (EasyPaisa/Bank Transfer) to process my order.";
-
-        window.open("https://wa.me/" + WHATSAPP_PHONE_NUMBER + "?text=" + encodeURIComponent(textMessage), '_blank');
+    if(menuBtn && menuDrawer && menuClose && scrim){
+      menuBtn.addEventListener('click', function(){ menuDrawer.classList.add('open'); scrim.classList.add('show'); });
+      menuClose.addEventListener('click', function(){ menuDrawer.classList.remove('open'); scrim.classList.remove('show'); });
+    }
+    if(cartBtn && cartDrawer && cartClose && scrim){
+      cartBtn.addEventListener('click', function(){ cartDrawer.classList.add('open'); scrim.classList.add('show'); });
+      cartClose.addEventListener('click', function(){ cartDrawer.classList.remove('open'); scrim.classList.remove('show'); });
+    }
+    if(scrim){
+      scrim.addEventListener('click', function(){
+        if(menuDrawer) menuDrawer.classList.remove('open');
+        if(cartDrawer) cartDrawer.classList.remove('open');
+        scrim.classList.remove('show');
       });
     }
-
-    cartBody.innerHTML = cartHTML + '</div>';
   }
 
   function addToCart(id){
-    var p = products.find(function(x){ return x.id === id; });
-    if(!p) return;
-    if(!cart[id]) cart[id] = {name:p.name, price:p.price, img:p.img, qty:0};
-    cart[id].qty += 1;
-    renderCart();
+    var item = products.find(function(p){ return p.id === id; });
+    if(!item) return;
+    var cartItem = cart.find(function(c){ return c.id === id; });
+    if(cartItem){
+      cartItem.qty++;
+    } else {
+      cart.push({id: item.id, name: item.name, price: item.price, img: item.img, qty: 1});
+    }
+    updateCartUI();
+    var cartDrawer = document.getElementById('cartDrawer');
+    var scrim = document.getElementById('scrim');
+    if(cartDrawer && scrim){ cartDrawer.classList.add('open'); scrim.classList.add('show'); }
   }
 
-  grid.addEventListener('click', function(e){
-    var btn = e.target.closest('[data-add]');
-    if(!btn) return;
-    addToCart(btn.getAttribute('data-add'));
-    btn.textContent = 'Added ✓';
-    btn.classList.add('added');
-    openDrawer(cartDrawer);
-    setTimeout(function(){ btn.textContent = 'Add to cart'; btn.classList.remove('added'); }, 1400);
-  });
+  function updateCartUI(){
+    var body = document.getElementById('cartBody');
+    var foot = document.getElementById('cartFoot');
+    var count = document.getElementById('cartCount');
+    var subtotalEl = document.getElementById('cartSubtotal');
+    if(!body || !foot || !count || !subtotalEl) return;
 
-  cartBody.addEventListener('click', function(e){
-    var inc = e.target.closest('[data-inc]');
-    var dec = e.target.closest('[data-dec]');
-    var rem = e.target.closest('[data-remove]');
-    if(inc){ cart[inc.getAttribute('data-inc')].qty += 1; renderCart(); }
-    if(dec){
-      var id = dec.getAttribute('data-dec');
-      cart[id].qty -= 1;
-      if(cart[id].qty <= 0) delete cart[id];
-      renderCart();
+    var totalItems = cart.reduce(function(acc, c){ return acc + c.qty; }, 0);
+    count.textContent = totalItems;
+
+    if(cart.length === 0){
+      body.innerHTML = '<div class="cart-empty"><div class="ring">✦</div><p>Your cart is empty.<br>Start exploring the eclipse.</p></div>';
+      foot.style.display = 'none';
+    } else {
+      var subtotal = cart.reduce(function(acc, c){ return acc + (c.price * c.qty); }, 0);
+      subtotalEl.textContent = 'Rs. ' + subtotal.toLocaleString();
+      
+      body.innerHTML = cart.map(function(c){
+        return '<div style="display:flex; gap:12px; margin-bottom:16px; align-items:center;"><img src="'+c.img+'" style="width:60px; height:60px; object-fit:cover; border-radius:8px;"><div style="flex:1;"><div style="font-weight:700; font-size:0.9rem;">'+c.name+'</div><div style="color:var(--pink); font-size:0.85rem;">Rs. '+c.price.toLocaleString()+' x '+c.qty+'</div></div></div>';
+      }).join('');
+      
+      foot.style.display = 'block';
     }
-    if(rem){ delete cart[rem.getAttribute('data-remove')]; renderCart(); }
-  });
+  }
 
+  document.addEventListener('DOMContentLoaded', init);
 })();
 </script>
 </body>
