@@ -561,21 +561,34 @@
     </div>
   </section>
 
-  <section id="products">
+  <<section id="products">
   <div class="container section-head">
     <h2>Featured pieces</h2>
-    <a href="#products" class="see-all">See full catalog →</a>
+    <a href="#" class="see-all">See full catalog →</a>
   </div>
-
-  <div class="product-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; padding: 0 20px;">
+  
+  <div class="grid" id="productGrid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; padding: 20px 0;">
     
-    <!-- PRODUCT 1 -->
-    <div class="product-card" style="border: 1px solid #eee; padding: 15px; border-radius: 8px; text-align: center;">
+    <!-- PRODUCT 1: Orbit Arm Cuff -->
+    <div class="product-card" style="border: 1px solid #eee; padding: 15px; border-radius: 8px; text-align: center; background: #fff;">
       <img alt="Orbit Arm Cuff" src="https://eclipsebyms.com/cdn/shop/files/0F2B7AC8-9E0A-4CCD-9B0F-16BB2CAEED77.jpg?v=1782044628&width=400" style="width: 100%; height: auto; border-radius: 4px;">
       <h3 style="margin: 10px 0 5px 0; font-size: 1.2rem;">Orbit Arm Cuff</h3>
       <p style="color: #666; margin: 0 0 10px 0;">Rs. 1,800</p>
-      <button onclick="alert('Added to cart!')" style="background: #000; color: #fff; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer; width: 100%;">Add to Cart</button>
+      <!-- Connected to your real cart system -->
+      <button onclick="addToCart('Orbit Arm Cuff', 1800, 'https://eclipsebyms.com/cdn/shop/files/0F2B7AC8-9E0A-4CCD-9B0F-16BB2CAEED77.jpg?v=1782044628&width=400')" class="btn btn-primary" style="width: 100%; padding: 10px; cursor: pointer;">Add to Cart</button>
     </div>
+
+    <!-- PRODUCT 2: Celestial Bag Pin -->
+    <div class="product-card" style="border: 1px solid #eee; padding: 15px; border-radius: 8px; text-align: center; background: #fff;">
+      <img alt="Celestial Bag Pin" src="https://eclipsebyms.com/cdn/shop/files/93B3D48E-F2D3-4262-BDC9-56F63A98A599.jpg?v=1772128560&width=400" style="width: 100%; height: auto; border-radius: 4px;">
+      <h3 style="margin: 10px 0 5px 0; font-size: 1.2rem;">Celestial Bag Pin</h3>
+      <p style="color: #666; margin: 0 0 10px 0;">Rs. 1,200</p>
+      <!-- Connected to your real cart system -->
+      <button onclick="addToCart('Celestial Bag Pin', 1200, 'https://eclipsebyms.com/cdn/shop/files/93B3D48E-F2D3-4262-BDC9-56F63A98A599.jpg?v=1772128560&width=400')" class="btn btn-primary" style="width: 100%; padding: 10px; cursor: pointer;">Add to Cart</button>
+    </div>
+
+  </div>
+</section>
 
     <!-- PRODUCT 2 -->
     <div class="product-card" style="border: 1px solid #eee; padding: 15px; border-radius: 8px; text-align: center;">
