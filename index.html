@@ -1,671 +1,934 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Eclipse by MS — Handmade Accessories</title>
-<meta name="description" content="Handmade accessories to elevate every look. Arm cuffs, bracelets, necklaces, earrings, hair pins, bag pins, keychains &amp; more. Based in Pakistan.">
+<title>Eclipse by MH — Handmade Accessories</title>
+<meta name="description" content="Handmade accessories to elevate every look. Arm cuffs, bracelets, necklaces, earrings, hair pins, bag pins, keychains & more. Based in Pakistan. Cash on Delivery available.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,500;1,9..144,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,500;1,9..144,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-  :root{
-    --purple:#6a2ca0;
-    --purple-deep:#3c1263;
-    --purple-ink:#2b1033;
-    --pink:#e23fa0;
-    --pink-hot:#ff5cb3;
-    --pink-soft:#ffb7de;
-    --blush:#fff0f7;
-    --cream:#fffaf9;
-    --lavender:#f4e9fb;
-    --line:#f0d9ec;
-    --grad: linear-gradient(135deg, var(--purple) 0%, var(--pink) 100%);
-    --ease: cubic-bezier(.22,.9,.32,1);
-    --shadow: 0 12px 32px -12px rgba(106,44,160,.28);
-  }
+  :root{
+    --purple-deep:#2c0e46;
+    --purple:#6d2ca8;
+    --purple-mid:#8b3fc4;
+    --pink:#ff5cb0;
+    --pink-hot:#ff2e9e;
+    --pink-light:#ffc3e6;
+    --pink-pale:#ffe4f4;
+    --cream:#fff8fc;
+    --lavender:#f6e9fb;
+    --line:#f0d2ec;
+    --gold:#ffd97a;
+    --grad: linear-gradient(135deg, var(--purple) 0%, var(--pink) 100%);
+    --grad-deep: linear-gradient(135deg, var(--purple-deep) 0%, var(--purple-mid) 55%, var(--pink) 100%);
+    --ease: cubic-bezier(.22,.9,.32,1);
+    --shadow: 0 14px 34px -14px rgba(108,32,150,.4);
+  }
 
-  *{margin:0;padding:0;box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
-  @media (prefers-reduced-motion: reduce){
-    html{scroll-behavior:auto;}
-    *{animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important;}
-  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important;}
+  }
 
-  body{
-    font-family:'Manrope',sans-serif;
-    background:var(--blush);
-    color:var(--purple-ink);
-    -webkit-font-smoothing:antialiased;
-    overflow-x:hidden;
-  }
+  body{
+    font-family:'Manrope',sans-serif;
+    background:var(--cream);
+    color:var(--purple-deep);
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
 
-  img{max-width:100%;display:block;}
-  a{color:inherit;text-decoration:none;}
-  button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit;}
-  ul{list-style:none;}
+  img{max-width:100%;display:block;}
+  a{color:inherit;text-decoration:none;}
+  button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit;}
+  ul{list-style:none;}
+  input{font-family:inherit;}
 
-  .eyebrow{
-    font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;
-    font-weight:700;color:var(--pink);
-  }
+  .eyebrow{
+    font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;
+    font-weight:700;color:var(--pink-hot);
+    display:inline-flex; align-items:center; gap:8px;
+  }
 
-  h1,h2,h3,.display{
-    font-family:'Fraunces',serif;
-    font-weight:600;
-    color:var(--purple-deep);
-    line-height:1.05;
-  }
+  h1,h2,h3,.display{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    color:var(--purple-deep);
+    line-height:1.06;
+  }
 
-  .container{max-width:1240px;margin:0 auto;padding:0 24px;}
+  .container{max-width:1240px;margin:0 auto;padding:0 24px;}
 
-  .announce{
-    background:var(--purple-ink);
-    color:var(--pink-soft);
-    text-align:center;
-    font-size:.78rem;
-    letter-spacing:.03em;
-    padding:9px 12px;
-    font-weight:500;
-  }
-  .announce b{color:#fff;}
+  /* ---------- decorative stars & moons ---------- */
+  .sky{position:absolute; inset:0; overflow:hidden; pointer-events:none; z-index:0;}
+  .sky .glyph{position:absolute; color:var(--pink-light); opacity:.7; animation:twinkle 4.5s ease-in-out infinite;}
+  .sky .glyph.moon{color:var(--gold);}
+  @keyframes twinkle{0%,100%{opacity:.25; transform:scale(.85) rotate(0deg);} 50%{opacity:.9; transform:scale(1.05) rotate(8deg);}}
+  @keyframes drift{from{transform:translateY(0);} to{transform:translateY(-14px);}}
 
-  header{
-    position:sticky; top:0; z-index:60;
-    background:rgba(255,250,249,.82);
-    backdrop-filter:blur(14px) saturate(160%);
-    -webkit-backdrop-filter:blur(14px) saturate(160%);
-    border-bottom:1px solid transparent;
-    transition:border-color .35s var(--ease), box-shadow .35s var(--ease);
-  }
-  header.scrolled{border-bottom-color:var(--line); box-shadow:0 8px 24px -18px rgba(106,44,160,.35);}
+  .announce{
+    background:var(--purple-deep);
+    color:var(--pink-light);
+    text-align:center;
+    font-size:.78rem;
+    letter-spacing:.03em;
+    padding:9px 12px;
+    font-weight:600;
+  }
+  .announce b{color:#fff;}
 
-  .nav-row{
-    display:grid;
-    grid-template-columns:1fr auto 1fr;
-    align-items:center;
-    padding:16px 24px;
-    max-width:1240px;
-    margin:0 auto;
-  }
+  header{
+    position:sticky; top:0; z-index:60;
+    background:rgba(255,248,252,.85);
+    backdrop-filter:blur(14px) saturate(160%);
+    -webkit-backdrop-filter:blur(14px) saturate(160%);
+    border-bottom:1px solid transparent;
+    transition:border-color .3s var(--ease), box-shadow .3s var(--ease);
+  }
+  header.scrolled{border-bottom-color:var(--line); box-shadow:0 8px 24px -18px rgba(108,32,150,.4);}
 
-  .icon-btn{
-    width:42px;height:42px;
-    display:inline-flex;align-items:center;justify-content:center;
-    border-radius:50%;
-    transition:background .25s var(--ease), transform .25s var(--ease);
-    position:relative;
-  }
-  .icon-btn:hover{background:var(--lavender); transform:translateY(-1px);}
-  .icon-btn:active{transform:scale(.92);}
+  .nav-row{
+    display:grid;
+    grid-template-columns:1fr auto 1fr;
+    align-items:center;
+    padding:14px 24px;
+    max-width:1240px;
+    margin:0 auto;
+  }
 
-  .hamburger{display:flex; justify-self:start;}
-  .hamburger span{display:block;width:20px;height:2px;background:var(--purple-deep);border-radius:2px;position:relative;transition:transform .3s var(--ease), opacity .3s var(--ease);}
-  .hamburger .bars{display:flex;flex-direction:column;gap:5px;}
-  .hamburger.active .bar1{transform:translateY(7px) rotate(45deg);}
-  .hamburger.active .bar2{opacity:0;}
-  .hamburger.active .bar3{transform:translateY(-7px) rotate(-45deg);}
+  .icon-btn{
+    width:42px;height:42px;
+    display:inline-flex;align-items:center;justify-content:center;
+    border-radius:50%;
+    transition:background .25s var(--ease), transform .25s var(--ease);
+    position:relative;
+  }
+  .icon-btn:hover{background:var(--lavender); transform:translateY(-1px);}
+  .icon-btn:active{transform:scale(.92);}
 
-  .wordmark{
-    justify-self:center;
-    font-family:'Fraunces',serif;
-    font-weight:600;
-    font-size:clamp(1.05rem, 2.4vw, 1.55rem);
-    letter-spacing:.06em;
-    color:var(--purple);
-    display:flex;align-items:baseline;gap:.14em;
-    white-space:nowrap;
-  }
-  .wordmark .by{
-    font-style:italic;
-    font-weight:500;
-    font-size:.62em;
-    color:var(--pink);
-    letter-spacing:.02em;
-  }
-  .wordmark .dot{
-    display:inline-block;width:6px;height:6px;border-radius:50%;
-    background:var(--grad); margin:0 2px;
-    animation:pulse-dot 2.6s ease-in-out infinite;
-  }
-  @keyframes pulse-dot{0%,100%{opacity:.5; transform:scale(.85);} 50%{opacity:1; transform:scale(1.15);}}
+  .nav-left{justify-self:start;}
+  .cart-btn{position:relative;}
+  .cart-count{
+    position:absolute; top:1px; right:1px;
+    background:var(--grad); color:#fff;
+    font-size:.62rem; font-weight:800;
+    width:17px;height:17px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    transition:transform .3s var(--ease);
+  }
+  .cart-count.bump{animation:bump .4s var(--ease);}
+  @keyframes bump{0%{transform:scale(1);}40%{transform:scale(1.5);}100%{transform:scale(1);}}
 
-  .nav-right{justify-self:end; display:flex; align-items:center; gap:4px;}
-  .cart-btn{position:relative;}
-  .cart-count{
-    position:absolute; top:2px; right:2px;
-    background:var(--grad); color:#fff;
-    font-size:.62rem; font-weight:800;
-    width:17px;height:17px;border-radius:50%;
-    display:flex;align-items:center;justify-content:center;
-    transform:scale(1); transition:transform .3s var(--ease);
-  }
-  .cart-count.bump{animation:bump .4s var(--ease);}
-  @keyframes bump{0%{transform:scale(1);}40%{transform:scale(1.5);}100%{transform:scale(1);}}
+  .wordmark{
+    justify-self:center;
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:clamp(1.05rem, 2.6vw, 1.7rem);
+    letter-spacing:.05em;
+    color:var(--purple);
+    display:flex;align-items:baseline;gap:.16em;
+    white-space:nowrap;
+  }
+  .wordmark .crescent{
+    font-size:.75em; color:var(--pink-hot); transform:translateY(-2px);
+    animation:drift 3s ease-in-out infinite alternate;
+  }
+  .wordmark .by{
+    font-style:italic;
+    font-weight:500;
+    font-size:.58em;
+    color:var(--pink-hot);
+    letter-spacing:.02em;
+  }
 
-  .scrim{
-    position:fixed; inset:0; background:rgba(43,16,51,.45);
-    opacity:0; pointer-events:none; transition:opacity .4s var(--ease);
-    z-index:70; backdrop-filter:blur(2px);
-  }
-  .scrim.show{opacity:1; pointer-events:auto;}
+  .nav-right{justify-self:end; display:flex; align-items:center; gap:4px;}
 
-  .drawer{
-    position:fixed; top:0; bottom:0; width:min(340px, 86vw);
-    background:var(--purple-deep); color:#fff;
-    z-index:80; transition:transform .5s var(--ease);
-    display:flex; flex-direction:column;
-    box-shadow:0 0 60px rgba(0,0,0,.35);
-  }
-  .drawer-left{left:0; transform:translateX(-105%);}
-  .drawer-left.open{transform:translateX(0);}
+  .hamburger .bars{display:flex;flex-direction:column;gap:5px;}
+  .hamburger span{display:block;width:20px;height:2px;background:var(--purple-deep);border-radius:2px;transition:transform .3s var(--ease), opacity .3s var(--ease);}
+  .hamburger.active .bar1{transform:translateY(7px) rotate(45deg);}
+  .hamburger.active .bar2{opacity:0;}
+  .hamburger.active .bar3{transform:translateY(-7px) rotate(-45deg);}
 
-  .drawer-head{
-    display:flex; align-items:center; justify-content:space-between;
-    padding:22px 22px 18px; border-bottom:1px solid rgba(255,255,255,.12);
-  }
-  .drawer-head .drawer-logo{font-family:'Fraunces',serif; font-style:italic; font-size:1.15rem; color:var(--pink-soft);}
-  .drawer-close{width:36px;height:36px;border-radius:50%; display:flex;align-items:center;justify-content:center; transition:background .25s var(--ease), transform .4s var(--ease);}
-  .drawer-close:hover{background:rgba(255,255,255,.12); transform:rotate(90deg);}
+  .scrim{
+    position:fixed; inset:0; background:rgba(43,16,51,.5);
+    opacity:0; pointer-events:none; transition:opacity .35s var(--ease);
+    z-index:70; backdrop-filter:blur(2px);
+  }
+  .scrim.show{opacity:1; pointer-events:auto;}
 
-  .drawer-nav{padding:10px 10px 26px; overflow-y:auto; flex:1;}
-  .drawer-nav a{
-    display:flex; align-items:center; gap:12px;
-    padding:13px 14px; border-radius:12px;
-    font-size:.98rem; font-weight:600;
-    color:#f6e9f7;
-    transition:background .25s var(--ease), padding-left .25s var(--ease), color .25s var(--ease);
-  }
-  .drawer-nav a .orbit-dot{
-    width:7px;height:7px;border-radius:50%;background:var(--pink-soft); flex:none;
-    box-shadow:0 0 0 3px rgba(255,183,222,.18);
-    transition:background .25s var(--ease);
-  }
-  .drawer-nav a:hover{background:rgba(255,255,255,.08); padding-left:19px; color:#fff;}
-  .drawer-nav a:hover .orbit-dot{background:var(--pink-hot);}
-  .drawer-section-label{
-    font-size:.68rem; letter-spacing:.18em; text-transform:uppercase;
-    color:rgba(255,255,255,.45); padding:18px 14px 6px; font-weight:700;
-  }
-  .drawer-foot{padding:18px 22px 24px; border-top:1px solid rgba(255,255,255,.12); font-size:.8rem; color:rgba(255,255,255,.6);}
+  .drawer{
+    position:fixed; top:0; bottom:0; width:min(380px, 90vw);
+    background:var(--cream); color:var(--purple-deep);
+    z-index:80; transition:transform .45s var(--ease);
+    display:flex; flex-direction:column;
+    box-shadow:0 0 60px rgba(0,0,0,.35);
+  }
 
-  .drawer-right{right:0; transform:translateX(105%); background:var(--cream); color:var(--purple-ink);}
-  .drawer-right.open{transform:translateX(0);}
-  .drawer-right .drawer-head{border-bottom:1px solid var(--line);}
-  .drawer-right .drawer-head .drawer-logo{color:var(--purple); font-style:normal; font-weight:700; font-size:1rem; letter-spacing:.05em; text-transform:uppercase;}
-  .drawer-right .drawer-close:hover{background:var(--lavender);}
+  /* cart on the LEFT */
+  .drawer-left{left:0; transform:translateX(-105%); background:var(--grad-deep); color:#fff;}
+  .drawer-left.open{transform:translateX(0);}
 
-  .cart-body{flex:1; overflow-y:auto; padding:6px 20px;}
-  .cart-empty{
-    display:flex; flex-direction:column; align-items:center; text-align:center;
-    padding:60px 10px; gap:14px; color:#8a6a99;
-  }
-  .cart-empty .ring{
-    width:64px;height:64px;border-radius:50%;
-    border:2px dashed var(--pink-soft);
-    display:flex;align-items:center;justify-content:center;
-    animation:spin 12s linear infinite;
-  }
-  @keyframes spin{to{transform:rotate(360deg);}}
+  /* mega menu on the RIGHT */
+  .drawer-right{right:0; transform:translateX(105%);}
+  .drawer-right.open{transform:translateX(0);}
 
-  .cart-foot{padding:18px 20px 24px; border-top:1px solid var(--line);}
-  .cart-subtotal{display:flex; justify-content:space-between; font-weight:700; margin-bottom:14px; font-size:1.02rem;}
-  .cart-subtotal span:last-child{color:var(--purple);}
+  .drawer-head{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:20px 22px 16px; border-bottom:1px solid rgba(255,255,255,.18);
+  }
+  .drawer-right .drawer-head{border-bottom:1px solid var(--line);}
+  .drawer-head .drawer-logo{font-family:'Fraunces',serif; font-style:italic; font-size:1.1rem;}
+  .drawer-close{width:36px;height:36px;border-radius:50%; display:flex;align-items:center;justify-content:center; transition:background .25s var(--ease), transform .4s var(--ease);}
+  .drawer-close:hover{background:rgba(0,0,0,.08); transform:rotate(90deg);}
+  .drawer-left .drawer-close:hover{background:rgba(255,255,255,.14);}
 
-  .btn{
-    display:inline-flex; align-items:center; justify-content:center; gap:8px;
-    padding:14px 22px; border-radius:100px;
-    font-weight:700; font-size:.86rem; letter-spacing:.02em;
-    transition:transform .3s var(--ease), box-shadow .3s var(--ease), background .3s var(--ease);
-  }
-  .btn-primary{background:var(--grad); color:#fff; box-shadow:var(--shadow); width:100%;}
-  .btn-primary:hover{transform:translateY(-2px); box-shadow:0 16px 34px -10px rgba(226,63,160,.5);}
-  .btn-primary:active{transform:translateY(0) scale(.98);}
-  .btn-outline{border:1.5px solid var(--purple); color:var(--purple);}
-  .btn-outline:hover{background:var(--purple); color:#fff;}
+  /* mega menu content */
+  .menu-scroll{padding:16px 18px 26px; overflow-y:auto; flex:1;}
+  .menu-cat-grid{display:grid; grid-template-columns:1fr 1fr; gap:12px;}
+  .menu-cat{
+    display:flex; flex-direction:column; align-items:center; text-align:center;
+    padding:12px 8px; border-radius:16px; gap:8px;
+    transition:background .25s var(--ease), transform .25s var(--ease);
+  }
+  .menu-cat:hover{background:var(--lavender); transform:translateY(-2px);}
+  .menu-cat .ring-frame{width:72px; height:72px;}
+  .menu-cat .cname{font-weight:700; font-size:.82rem;}
+  .menu-foot{padding:16px 22px 22px; border-top:1px solid var(--line); font-size:.8rem; color:#8a6a99;}
 
-  .hero{
-    display:grid; grid-template-columns:1.05fr .95fr; align-items:center; gap:40px;
-    padding:64px 24px 40px; max-width:1240px; margin:0 auto;
-  }
-  .hero-eyebrow{margin-bottom:14px;}
-  .hero h1{font-size:clamp(2.4rem, 5vw, 4rem); margin-bottom:18px;}
-  .hero h1 em{color:var(--pink); font-style:italic;}
-  .hero p{max-width:440px; color:#6b4a7c; font-size:1.02rem; line-height:1.6; margin-bottom:28px;}
-  .hero-ctas{display:flex; gap:14px; flex-wrap:wrap;}
+  /* cart content */
+  .cart-body{flex:1; overflow-y:auto; padding:6px 20px;}
+  .cart-empty{
+    display:flex; flex-direction:column; align-items:center; text-align:center;
+    padding:60px 10px; gap:14px; color:rgba(255,255,255,.75);
+  }
+  .cart-empty .moon-ring{
+    width:64px;height:64px;border-radius:50%;
+    border:2px dashed rgba(255,255,255,.5);
+    display:flex;align-items:center;justify-content:center; font-size:1.4rem;
+    animation:spin 14s linear infinite;
+  }
+  @keyframes spin{to{transform:rotate(360deg);}}
 
-  .orbit-stage{
-    position:relative; aspect-ratio:1/1; max-width:440px; margin:0 auto;
-    display:flex; align-items:center; justify-content:center;
-  }
-  .ring{
-    position:absolute; border-radius:50%; border:1.5px dashed var(--pink-soft);
-  }
-  .ring-1{inset:0; animation:spin 26s linear infinite;}
-  .ring-2{inset:9%; border-color:rgba(106,44,160,.28); animation:spin 34s linear infinite reverse;}
-  .ring-3{inset:20%; border-style:solid; border-color:rgba(226,63,160,.18); animation:spin 18s linear infinite;}
-  .orbit-dot-lg{
-    position:absolute; width:14px;height:14px;border-radius:50%; background:var(--grad);
-    top:2%; left:50%; box-shadow:0 0 18px rgba(226,63,160,.6);
-  }
-  .orbit-dot-sm{
-    position:absolute; width:9px;height:9px;border-radius:50%; background:var(--purple);
-    bottom:6%; right:8%;
-  }
-  .eclipse-photo{
-    width:64%; aspect-ratio:1/1; border-radius:50%; overflow:hidden;
-    box-shadow:0 30px 60px -20px rgba(106,44,160,.45), 0 0 0 10px rgba(255,255,255,.6);
-    position:relative; z-index:2;
-  }
-  .eclipse-photo img{width:100%;height:100%;object-fit:cover;}
-  .eclipse-glow{
-    position:absolute; inset:8%; border-radius:50%;
-    background:radial-gradient(circle at 30% 25%, rgba(255,183,222,.5), transparent 60%);
-    filter:blur(20px); z-index:1;
-  }
+  .cart-line{display:flex; gap:12px; margin-bottom:14px; align-items:center; background:rgba(255,255,255,.08); padding:10px; border-radius:14px;}
+  .cart-line img{width:56px;height:56px; object-fit:cover; border-radius:10px; flex:none;}
+  .cart-line .cl-name{font-weight:700; font-size:.88rem;}
+  .cart-line .cl-price{color:var(--pink-light); font-size:.82rem; margin-top:2px;}
+  .cart-line .cl-qty{display:flex; align-items:center; gap:8px; margin-top:6px;}
+  .qty-btn{width:22px;height:22px;border-radius:50%; background:rgba(255,255,255,.18); display:flex;align-items:center;justify-content:center; font-weight:800; font-size:.8rem; transition:background .2s;}
+  .qty-btn:hover{background:rgba(255,255,255,.32);}
+  .cl-remove{margin-left:auto; font-size:.72rem; color:rgba(255,255,255,.6); text-decoration:underline; align-self:flex-start;}
 
-  .marquee-wrap{
-    border-top:1px solid var(--line); border-bottom:1px solid var(--line);
-    overflow:hidden; background:var(--lavender); padding:14px 0; margin-top:12px;
-  }
-  .marquee{display:flex; width:max-content; animation:marquee 32s linear infinite;}
-  .marquee span{
-    font-family:'Fraunces',serif; font-style:italic; font-weight:500;
-    font-size:1.15rem; color:var(--purple); padding:0 28px; white-space:nowrap;
-    display:flex; align-items:center; gap:28px;
-  }
-  .marquee span::after{content:'✦'; color:var(--pink); font-style:normal; font-size:.8rem;}
-  @keyframes marquee{from{transform:translateX(0);} to{transform:translateX(-50%);}}
+  .cart-foot{padding:16px 20px 22px; border-top:1px solid rgba(255,255,255,.18);}
+  .cart-subtotal{display:flex; justify-content:space-between; font-weight:800; margin-bottom:14px; font-size:1.05rem;}
+  .cart-subtotal span:last-child{color:var(--pink-light);}
 
-  section{padding:74px 0;}
-  .section-head{display:flex; align-items:flex-end; justify-content:space-between; margin-bottom:34px; flex-wrap:wrap; gap:12px;}
-  .section-head h2{font-size:clamp(1.6rem, 3vw, 2.3rem);}
-  .see-all{font-weight:700; font-size:.85rem; color:var(--pink); display:inline-flex; align-items:center; gap:6px; transition:gap .25s var(--ease);}
-  .see-all:hover{gap:11px;}
+  .cod-toggle{
+    display:flex; align-items:center; gap:10px;
+    background:rgba(255,255,255,.1); border:1px dashed rgba(255,255,255,.4);
+    border-radius:14px; padding:10px 12px; margin-bottom:10px; cursor:pointer;
+    font-size:.82rem; font-weight:600;
+  }
+  .cod-toggle input{accent-color:var(--pink-hot); width:17px; height:17px;}
+  .checkout-row{display:flex; gap:8px;}
 
-  .reveal{opacity:0; transform:translateY(26px); transition:opacity .7s var(--ease), transform .7s var(--ease);}
-  .reveal.in{opacity:1; transform:translateY(0);}
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    padding:14px 20px; border-radius:100px;
+    font-weight:700; font-size:.85rem; letter-spacing:.02em;
+    transition:transform .3s var(--ease), box-shadow .3s var(--ease), background .3s var(--ease);
+  }
+  .btn-primary{background:linear-gradient(135deg, #25D366, #1eb857); color:#fff; box-shadow:0 12px 26px -10px rgba(37,211,102,.55); flex:1;}
+  .btn-primary:hover{transform:translateY(-2px);}
+  .btn-primary:active{transform:translateY(0) scale(.98);}
+  .btn-outline{border:1.5px solid var(--purple); color:var(--purple);}
+  .btn-outline:hover{background:var(--purple); color:#fff;}
+  .btn-hero{background:var(--grad); color:#fff; box-shadow:var(--shadow);}
+  .btn-hero:hover{transform:translateY(-2px); box-shadow:0 18px 36px -12px rgba(255,46,158,.55);}
 
-  .collection-scroll{
-    display:flex; gap:20px; overflow-x:auto; padding:6px 24px 20px;
-    scroll-snap-type:x mandatory; scrollbar-width:none;
-  }
-  .collection-scroll::-webkit-scrollbar{display:none;}
-  .collection-card{
-    scroll-snap-align:start; flex:none; width:180px; text-align:center;
-    transition:transform .35s var(--ease);
-  }
-  .collection-card:hover{transform:translateY(-6px);}
-  .collection-card .thumb{
-    width:180px; height:180px; border-radius:50%; overflow:hidden;
-    box-shadow:var(--shadow); position:relative;
-    border:3px solid var(--cream); outline:1px solid var(--line);
-  }
-  .collection-card .thumb img{width:100%;height:100%;object-fit:cover; transition:transform .5s var(--ease);}
-  .collection-card:hover .thumb img{transform:scale(1.12);}
-  .collection-card .name{margin-top:12px; font-weight:700; font-size:.92rem; color:var(--purple-deep);}
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;
+    display:grid; grid-template-columns:1.05fr .95fr; align-items:center; gap:40px;
+    padding:60px 24px 44px; max-width:1240px; margin:0 auto;
+  }
+  .hero h1{font-size:clamp(2.5rem, 5vw, 4.1rem); margin-bottom:18px; position:relative; z-index:1;}
+  .hero h1 em{color:var(--pink-hot); font-style:italic;}
+  .hero p{max-width:440px; color:#7a4f8f; font-size:1.03rem; line-height:1.6; margin-bottom:26px; position:relative; z-index:1;}
+  .hero-ctas{display:flex; gap:14px; flex-wrap:wrap; position:relative; z-index:1;}
 
-  .grid{
-    display:grid; grid-template-columns:repeat(4, 1fr); gap:22px;
-    padding:0 24px;
-  }
-  .card{
-    background:var(--cream); border-radius:18px; overflow:hidden;
-    border:1px solid var(--line);
-    transition:transform .4s var(--ease), box-shadow .4s var(--ease);
-    display:flex; flex-direction:column;
-  }
-  .card:hover{transform:translateY(-8px); box-shadow:var(--shadow);}
-  .card-media{position:relative; aspect-ratio:1/1.05; overflow:hidden; background:var(--lavender);}
-  .card-media img{width:100%;height:100%;object-fit:cover; transition:transform .6s var(--ease);}
-  .card:hover .card-media img{transform:scale(1.08);}
-  .wishlist{
-    position:absolute; top:10px; right:10px; width:34px;height:34px; border-radius:50%;
-    background:rgba(255,255,255,.85); backdrop-filter:blur(4px);
-    display:flex;align-items:center;justify-content:center;
-    transition:background .25s var(--ease), transform .25s var(--ease);
-  }
-  .wishlist:hover{transform:scale(1.1);}
-  .wishlist.active svg{fill:var(--pink); stroke:var(--pink);}
-  .card-body{padding:16px 16px 18px; display:flex; flex-direction:column; gap:10px; flex:1;}
-  .card-body .name{font-weight:700; font-size:.95rem; color:var(--purple-deep);}
-  .card-body .price{color:var(--pink); font-weight:800; font-size:.98rem;}
-  .add-btn{
-    margin-top:auto; width:100%; padding:11px; border-radius:100px;
-    background:var(--lavender); color:var(--purple); font-weight:700; font-size:.82rem;
-    transition:background .3s var(--ease), color .3s var(--ease), transform .2s var(--ease);
-  }
-  .add-btn:hover{background:var(--grad); color:#fff;}
-  .add-btn:active{transform:scale(.96);}
-  .add-btn.added{background:var(--purple-ink); color:#fff;}
+  .orbit-stage{
+    position:relative; aspect-ratio:1/1; max-width:440px; margin:0 auto;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .ring{position:absolute; border-radius:50%; border:1.5px dashed var(--pink-light);}
+  .ring-1{inset:0; animation:spin 30s linear infinite;}
+  .ring-2{inset:9%; border-color:rgba(108,32,150,.28); animation:spin 38s linear infinite reverse;}
+  .ring-3{inset:20%; border-style:solid; border-color:rgba(255,46,158,.18); animation:spin 20s linear infinite;}
+  .orbit-star{position:absolute; font-size:1.1rem; animation:drift 3.4s ease-in-out infinite alternate;}
+  .orbit-star.s1{top:2%; left:48%; color:var(--pink-hot);}
+  .orbit-star.s2{bottom:8%; right:6%; color:var(--gold); font-size:.9rem; animation-delay:.6s;}
+  .orbit-star.s3{top:14%; right:2%; color:var(--purple); font-size:.8rem; animation-delay:1.2s;}
 
-  .newsletter{
-    background:var(--grad); border-radius:28px; margin:0 24px;
-    padding:56px 32px; text-align:center; color:#fff; position:relative; overflow:hidden;
-  }
-  .newsletter::before, .newsletter::after{
-    content:''; position:absolute; border-radius:50%; border:1px dashed rgba(255,255,255,.3);
-  }
-  .newsletter::before{width:260px;height:260px; top:-100px; left:-80px; animation:spin 40s linear infinite;}
-  .newsletter::after{width:180px;height:180px; bottom:-90px; right:-60px; animation:spin 30s linear infinite reverse;}
-  .newsletter h2{color:#fff; margin-bottom:10px; font-size:clamp(1.4rem,3vw,2rem); position:relative;}
-  .newsletter p{color:rgba(255,255,255,.85); margin-bottom:26px; position:relative;}
-  .newsletter-form{display:flex; max-width:420px; margin:0 auto; gap:10px; position:relative;}
-  .newsletter-form input{
-    flex:1; padding:14px 18px; border-radius:100px; border:none; font-family:inherit; font-size:.9rem;
-    outline:2px solid transparent; transition:outline-color .25s var(--ease);
-  }
-  .newsletter-form input:focus{outline-color:#fff;}
-  .newsletter-form button{
-    padding:14px 24px; border-radius:100px; background:var(--purple-ink); color:#fff; font-weight:700;
-    transition:transform .25s var(--ease), background .25s var(--ease);
-  }
-  .newsletter-form button:hover{background:#000; transform:translateY(-2px);}
+  .frame-ring{
+    width:64%; aspect-ratio:1/1; border-radius:50%;
+    background:var(--grad-deep); padding:9px;
+    box-shadow:0 30px 60px -20px rgba(108,32,150,.5);
+    position:relative; z-index:2;
+  }
+  .frame-ring .inner{width:100%;height:100%; border-radius:50%; overflow:hidden; border:3px solid var(--cream);}
+  .frame-ring img{width:100%;height:100%;object-fit:cover;}
+  .eclipse-glow{
+    position:absolute; inset:8%; border-radius:50%;
+    background:radial-gradient(circle at 30% 25%, rgba(255,92,176,.5), transparent 60%);
+    filter:blur(20px); z-index:1;
+  }
 
-  footer{background:var(--purple-ink); color:rgba(255,255,255,.72); padding:64px 0 28px; margin-top:60px;}
-  .footer-grid{display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:36px; margin-bottom:44px;}
-  .footer-logo{font-family:'Fraunces',serif; font-style:italic; color:#fff; font-size:1.3rem; margin-bottom:14px;}
-  .footer-grid p{font-size:.88rem; line-height:1.6; max-width:280px;}
-  .footer-grid h4{color:#fff; font-size:.8rem; letter-spacing:.1em; text-transform:uppercase; margin-bottom:16px;}
-  .footer-grid ul li{margin-bottom:10px; font-size:.88rem;}
-  .footer-grid ul li a:hover{color:var(--pink-soft);}
-  .footer-bottom{
-    border-top:1px solid rgba(255,255,255,.12); padding-top:22px;
-    display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;
-    font-size:.78rem; color:rgba(255,255,255,.5);
-  }
+  .marquee-wrap{
+    border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+    overflow:hidden; background:var(--lavender); padding:14px 0; margin-top:8px;
+  }
+  .marquee{display:flex; width:max-content; animation:marquee 34s linear infinite;}
+  .marquee span{
+    font-family:'Fraunces',serif; font-style:italic; font-weight:500;
+    font-size:1.12rem; color:var(--purple); padding:0 26px; white-space:nowrap;
+    display:flex; align-items:center; gap:26px;
+  }
+  .marquee span::after{content:'✦'; color:var(--pink-hot); font-style:normal; font-size:.75rem;}
+  @keyframes marquee{from{transform:translateX(0);} to{transform:translateX(-50%);}}
 
-  a:focus-visible, button:focus-visible, input:focus-visible{
-    outline:2px solid var(--purple); outline-offset:2px;
-  }
+  section{padding:70px 0; position:relative;}
+  .section-head{display:flex; align-items:flex-end; justify-content:space-between; margin-bottom:30px; flex-wrap:wrap; gap:12px;}
+  .section-head h2{font-size:clamp(1.6rem, 3vw, 2.3rem);}
+  .see-all{font-weight:700; font-size:.85rem; color:var(--pink-hot); display:inline-flex; align-items:center; gap:6px; transition:gap .25s var(--ease);}
+  .see-all:hover{gap:11px;}
 
-  @media (max-width: 980px){
-    .hero{grid-template-columns:1fr; text-align:center;}
-    .hero p{margin-left:auto; margin-right:auto;}
-    .hero-ctas{justify-content:center;}
-    .orbit-stage{margin-top:20px;}
-    .grid{grid-template-columns:repeat(2, 1fr);}
-    .footer-grid{grid-template-columns:1fr 1fr;}
-  }
-  @media (max-width: 560px){
-    .nav-row{padding:12px 14px;}
-    .wordmark{font-size:.92rem; letter-spacing:.03em;}
-    .hero{padding:40px 18px 24px;}
-    .grid{grid-template-columns:repeat(2, 1fr); gap:14px; padding:0 14px;}
-    .card-body{padding:12px;}
-    section{padding:52px 0;}
-    .newsletter{margin:0 14px; padding:40px 20px;}
-    .newsletter-form{flex-direction:column;}
-    .footer-grid{grid-template-columns:1fr; gap:28px;}
-  }
+  .reveal{opacity:0; transform:translateY(24px); transition:opacity .6s var(--ease), transform .6s var(--ease);}
+  .reveal.in{opacity:1; transform:translateY(0);}
+
+  /* pinkish-purple ring frame used for round thumbnails */
+  .ring-frame{
+    border-radius:50%; padding:5px; background:var(--grad);
+    box-shadow:var(--shadow); position:relative;
+  }
+  .ring-frame .rf-inner{border-radius:50%; overflow:hidden; border:2px solid var(--cream); width:100%; height:100%;}
+  .ring-frame img{width:100%;height:100%;object-fit:cover; transition:transform .5s var(--ease);}
+
+  .collection-scroll{
+    display:flex; gap:20px; overflow-x:auto; padding:6px 24px 20px;
+    scroll-snap-type:x mandatory; scrollbar-width:none;
+  }
+  .collection-scroll::-webkit-scrollbar{display:none;}
+  .collection-card{
+    scroll-snap-align:start; flex:none; width:168px; text-align:center;
+    transition:transform .35s var(--ease); cursor:pointer;
+  }
+  .collection-card:hover{transform:translateY(-6px);}
+  .collection-card .ring-frame{width:168px; height:168px;}
+  .collection-card:hover img{transform:scale(1.12);}
+  .collection-card .name{margin-top:12px; font-weight:700; font-size:.92rem; color:var(--purple-deep);}
+
+  .filter-row{display:flex; gap:10px; flex-wrap:wrap; padding:0 24px 28px;}
+  .filter-chip{
+    padding:9px 16px; border-radius:100px; font-size:.8rem; font-weight:700;
+    background:var(--lavender); color:var(--purple);
+    border:1px solid transparent; transition:background .25s var(--ease), color .25s var(--ease), transform .2s;
+  }
+  .filter-chip:hover{transform:translateY(-1px);}
+  .filter-chip.active{background:var(--grad); color:#fff;}
+
+  .grid{display:grid; grid-template-columns:repeat(4, 1fr); gap:22px; padding:0 24px;}
+  .card{
+    background:var(--cream); border-radius:20px; overflow:hidden;
+    border:1px solid var(--line);
+    transition:transform .35s var(--ease), box-shadow .35s var(--ease);
+    display:flex; flex-direction:column;
+  }
+  .card:hover{transform:translateY(-8px); box-shadow:var(--shadow);}
+  .card-media{
+    position:relative; aspect-ratio:1/1.02; overflow:hidden;
+    background:var(--grad); padding:8px;
+  }
+  .card-media .media-inner{width:100%; height:100%; border-radius:14px; overflow:hidden; border:2px solid var(--cream);}
+  .card-media img{width:100%;height:100%;object-fit:cover; transition:transform .6s var(--ease);}
+  .card:hover .card-media img{transform:scale(1.08);}
+  .wishlist{
+    position:absolute; top:14px; right:14px; width:34px;height:34px; border-radius:50%;
+    background:rgba(255,255,255,.88); backdrop-filter:blur(4px); z-index:2;
+    display:flex;align-items:center;justify-content:center;
+    transition:background .25s var(--ease), transform .25s var(--ease);
+  }
+  .wishlist:hover{transform:scale(1.1);}
+  .wishlist.active svg{fill:var(--pink-hot); stroke:var(--pink-hot);}
+  .card-body{padding:16px 16px 18px; display:flex; flex-direction:column; gap:9px; flex:1;}
+  .card-body .cat-tag{font-size:.68rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--pink-hot);}
+  .card-body .name{font-weight:700; font-size:.95rem; color:var(--purple-deep);}
+  .card-body .price{color:var(--pink-hot); font-weight:800; font-size:.98rem;}
+  .add-btn{
+    margin-top:auto; width:100%; padding:11px; border-radius:100px;
+    background:var(--lavender); color:var(--purple); font-weight:700; font-size:.82rem;
+    transition:background .3s var(--ease), color .3s var(--ease), transform .2s var(--ease);
+  }
+  .add-btn:hover{background:var(--grad); color:#fff;}
+  .add-btn:active{transform:scale(.96);}
+  .add-btn.added{background:var(--purple-deep); color:#fff;}
+
+  .why-strip{display:grid; grid-template-columns:repeat(4,1fr); gap:20px; padding:0 24px;}
+  .why-item{background:var(--lavender); border-radius:18px; padding:22px 18px; text-align:center;}
+  .why-item .glyph{font-size:1.5rem; margin-bottom:8px; display:block;}
+  .why-item h3{font-size:.95rem; margin-bottom:4px;}
+  .why-item p{font-size:.8rem; color:#7a4f8f;}
+
+  .newsletter{
+    background:var(--grad-deep); border-radius:28px; margin:0 24px;
+    padding:56px 32px; text-align:center; color:#fff; position:relative; overflow:hidden;
+  }
+  .newsletter .sky .glyph{color:rgba(255,255,255,.5);}
+  .newsletter h2{color:#fff; margin-bottom:10px; font-size:clamp(1.4rem,3vw,2rem); position:relative;}
+  .newsletter p{color:rgba(255,255,255,.85); margin-bottom:26px; position:relative;}
+  .newsletter-form{display:flex; max-width:420px; margin:0 auto; gap:10px; position:relative;}
+  .newsletter-form input{
+    flex:1; padding:14px 18px; border-radius:100px; border:none; font-size:.9rem;
+    outline:2px solid transparent; transition:outline-color .25s var(--ease);
+  }
+  .newsletter-form input:focus{outline-color:#fff;}
+  .newsletter-form button{
+    padding:14px 24px; border-radius:100px; background:var(--purple-deep); color:#fff; font-weight:700;
+    transition:transform .25s var(--ease), background .25s var(--ease);
+  }
+  .newsletter-form button:hover{background:#000; transform:translateY(-2px);}
+
+  footer{background:var(--purple-deep); color:rgba(255,255,255,.72); padding:60px 0 28px; margin-top:56px;}
+  .footer-grid{display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:36px; margin-bottom:40px;}
+  .footer-logo{font-family:'Fraunces',serif; font-style:italic; color:#fff; font-size:1.3rem; margin-bottom:14px;}
+  .footer-grid p{font-size:.88rem; line-height:1.6; max-width:280px;}
+  .footer-grid h4{color:#fff; font-size:.8rem; letter-spacing:.1em; text-transform:uppercase; margin-bottom:16px;}
+  .footer-grid ul li{margin-bottom:10px; font-size:.88rem;}
+  .footer-grid ul li a:hover{color:var(--pink-light);}
+  .footer-bottom{
+    border-top:1px solid rgba(255,255,255,.12); padding-top:22px;
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;
+    font-size:.78rem; color:rgba(255,255,255,.5);
+  }
+
+  /* floating whatsapp button */
+  .wa-float{
+    position:fixed; bottom:20px; right:20px; z-index:55;
+    width:56px; height:56px; border-radius:50%;
+    background:linear-gradient(135deg,#25D366,#1eb857); color:#fff;
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 12px 26px -8px rgba(37,211,102,.6);
+    transition:transform .3s var(--ease);
+  }
+  .wa-float:hover{transform:scale(1.08) translateY(-2px);}
+
+  a:focus-visible, button:focus-visible, input:focus-visible{
+    outline:2px solid var(--purple); outline-offset:2px;
+  }
+
+  @media (max-width: 980px){
+    .hero{grid-template-columns:1fr; text-align:center;}
+    .hero p{margin-left:auto; margin-right:auto;}
+    .hero-ctas{justify-content:center;}
+    .orbit-stage{margin-top:20px;}
+    .grid{grid-template-columns:repeat(2, 1fr);}
+    .why-strip{grid-template-columns:repeat(2,1fr);}
+    .footer-grid{grid-template-columns:1fr 1fr;}
+  }
+  @media (max-width: 560px){
+    .nav-row{padding:12px 14px;}
+    .wordmark{font-size:.92rem; letter-spacing:.03em;}
+    .hero{padding:36px 18px 24px;}
+    .grid{grid-template-columns:repeat(2, 1fr); gap:12px; padding:0 14px;}
+    .card-body{padding:12px;}
+    section{padding:48px 0;}
+    .newsletter{margin:0 14px; padding:36px 18px;}
+    .newsletter-form{flex-direction:column;}
+    .footer-grid{grid-template-columns:1fr; gap:26px;}
+    .why-strip{padding:0 14px;}
+    .checkout-row{flex-direction:column;}
+  }
 </style>
 </head>
 <body>
 
-<div class="announce">✦ <b>Free shipping</b> on orders over Rs. 5,000 — handmade in Pakistan ✦</div>
+<div class="announce">✦ <b>Free shipping</b> on orders over Rs. 5,000 &nbsp;·&nbsp; <b>Cash on Delivery</b> available across Pakistan ✦</div>
 
 <header id="siteHeader">
-  <div class="nav-row">
-    <button class="icon-btn hamburger" id="menuBtn" aria-label="Open menu" aria-expanded="false">
-      <span class="bars">
-        <span class="bar1" style="width:20px;height:2px;background:var(--purple-deep);border-radius:2px;"></span>
-        <span class="bar2" style="width:20px;height:2px;background:var(--purple-deep);border-radius:2px;"></span>
-        <span class="bar3" style="width:20px;height:2px;background:var(--purple-deep);border-radius:2px;"></span>
-      </span>
-    </button>
+  <div class="nav-row">
+    <button class="icon-btn nav-left cart-btn" id="cartBtn" aria-label="Open cart, add to cart items appear here">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--purple-deep)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      <span class="cart-count" id="cartCount">0</span>
+    </button>
 
-    <a href="#top" class="wordmark">ECLIPSE<span class="dot"></span><span class="by">by MS</span></a>
+    <a href="#top" class="wordmark"><span class="crescent">☾</span>ECLIPSE<span class="by">by MH</span></a>
 
-    <div class="nav-right">
-      <button class="icon-btn" aria-label="Search">
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="var(--purple-deep)" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-      </button>
-      <button class="icon-btn cart-btn" id="cartBtn" aria-label="Open cart">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--purple-deep)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
-        <span class="cart-count" id="cartCount">0</span>
-      </button>
-    </div>
-  </div>
+    <div class="nav-right">
+      <button class="icon-btn" aria-label="Search">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="var(--purple-deep)" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </button>
+      <button class="icon-btn hamburger" id="menuBtn" aria-label="Open full menu" aria-expanded="false">
+        <span class="bars">
+          <span class="bar1"></span><span class="bar2"></span><span class="bar3"></span>
+        </span>
+      </button>
+    </div>
+  </div>
 </header>
 
-<div class="drawer drawer-left" id="menuDrawer" aria-hidden="true">
-  <div class="drawer-head">
-    <span class="drawer-logo">Eclipse by MS</span>
-    <button class="drawer-close" id="menuClose" aria-label="Close menu">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><line x1="4" y1="4" x2="20" y2="20"/><line x1="20" y1="4" x2="4" y2="20"/></svg>
-    </button>
-  </div>
-  <nav class="drawer-nav">
-    <a href="#top"><span class="orbit-dot"></span>Home</a>
-    <a href="#products"><span class="orbit-dot"></span>Catalog</a>
-    <div class="drawer-section-label">Shop by category</div>
-    <a href="#collections"><span class="orbit-dot"></span>Arm cuffs</a>
-    <a href="#collections"><span class="orbit-dot"></span>Bracelets</a>
-    <a href="#collections"><span class="orbit-dot"></span>Necklaces</a>
-    <a href="#collections"><span class="orbit-dot"></span>Earrings</a>
-    <a href="#collections"><span class="orbit-dot"></span>Hair accessories</a>
-    <a href="#collections"><span class="orbit-dot"></span>Bag pins</a>
-    <a href="#collections"><span class="orbit-dot"></span>Hand accessories</a>
-    <a href="#collections"><span class="orbit-dot"></span>Keychains</a>
-    <a href="#collections"><span class="orbit-dot"></span>Phone charms</a>
-    <a href="#collections"><span class="orbit-dot"></span>Bookmarks</a>
-    <div class="drawer-section-label">More</div>
-    <a href="#"><span class="orbit-dot"></span>Contact</a>
-    <a href="#"><span class="orbit-dot"></span>Track order</a>
-  </nav>
-  <div class="drawer-foot">Handmade accessories to elevate every look.<br>Based in Pakistan.</div>
+<!-- MEGA MENU (right) -->
+<div class="drawer drawer-right" id="menuDrawer" aria-hidden="true">
+  <div class="drawer-head">
+    <span class="drawer-logo">☾ Shop every category</span>
+    <button class="drawer-close" id="menuClose" aria-label="Close menu">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--purple-deep)" stroke-width="2.4" stroke-linecap="round"><line x1="4" y1="4" x2="20" y2="20"/><line x1="20" y1="4" x2="4" y2="20"/></svg>
+    </button>
+  </div>
+  <div class="menu-scroll">
+    <div class="menu-cat-grid" id="menuCatGrid"></div>
+  </div>
+  <div class="menu-foot">✦ Handmade accessories to elevate every look.<br>Based in Pakistan · COD available.</div>
 </div>
 
-<div class="drawer drawer-right" id="cartDrawer" aria-hidden="true">
-  <div class="drawer-head">
-    <span class="drawer-logo">Your cart</span>
-    <button class="drawer-close" id="cartClose" aria-label="Close cart">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--purple-deep)" stroke-width="2.4" stroke-linecap="round"><line x1="4" y1="4" x2="20" y2="20"/><line x1="20" y1="4" x2="4" y2="20"/></svg>
-    </button>
-  </div>
-  <div class="cart-body" id="cartBody">
-    <div class="cart-empty">
-      <div class="ring">✦</div>
-      <p>Your cart is empty.<br>Start exploring the eclipse.</p>
-    </div>
-  </div>
-  <div class="cart-foot" id="cartFoot" style="display:none;">
-    <div class="cart-subtotal"><span>Subtotal</span><span id="cartSubtotal">Rs. 0.00</span></div>
-    
-    <!-- Paste this line right here -->
-    <div style="background: #f9f9f9; padding: 10px; margin: 12px 0; border-radius: 6px; font-size: 0.85rem; text-align: center; border: 1px dashed #ccc; color: #333; clear: both;">📦 <strong>Cash on Delivery (COD)</strong> available across Pakistan!</div>
-  </div>
+<!-- CART (left) -->
+<div class="drawer drawer-left" id="cartDrawer" aria-hidden="true">
+  <div class="sky" aria-hidden="true"></div>
+  <div class="drawer-head" style="position:relative; z-index:1;">
+    <span class="drawer-logo">Your cart</span>
+    <button class="drawer-close" id="cartClose" aria-label="Close cart">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><line x1="4" y1="4" x2="20" y2="20"/><line x1="20" y1="4" x2="4" y2="20"/></svg>
+    </button>
+  </div>
+  <div class="cart-body" id="cartBody" style="position:relative; z-index:1;">
+    <div class="cart-empty">
+      <div class="moon-ring">☾</div>
+      <p>Your cart is empty.<br>Start exploring the eclipse.</p>
+    </div>
+  </div>
+  <div class="cart-foot" id="cartFoot" style="display:none; position:relative; z-index:1;">
+    <div class="cart-subtotal"><span>Subtotal</span><span id="cartSubtotal">Rs. 0</span></div>
+    <label class="cod-toggle">
+      <input type="checkbox" id="codCheck" checked>
+      📦 Pay with <strong>Cash on Delivery</strong>
+    </label>
+    <div class="checkout-row">
+      <button class="btn btn-primary" id="waCheckout">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2.05 22l5.25-1.38a9.87 9.87 0 0 0 4.74 1.21h.01c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm5.8 14.15c-.24.68-1.4 1.3-1.93 1.38-.5.08-1.12.11-1.8-.11-.42-.13-.96-.3-1.65-.6-2.9-1.25-4.8-4.17-4.94-4.36-.15-.2-1.18-1.57-1.18-3 0-1.42.75-2.12 1.01-2.41.27-.28.58-.35.78-.35.2 0 .39 0 .56.01.18.01.42-.07.65.5.24.6.83 2.06.9 2.21.07.15.12.33.02.53-.09.2-.14.32-.28.5-.14.17-.29.38-.42.51-.14.14-.28.29-.12.57.16.28.72 1.19 1.55 1.93 1.06.95 1.96 1.24 2.24 1.38.28.14.44.12.61-.07.16-.19.7-.81.89-1.09.19-.28.37-.23.62-.14.26.1 1.63.77 1.91.91.28.14.47.21.53.33.07.12.07.68-.17 1.37Z"/></svg>
+        Order on WhatsApp
+      </button>
+    </div>
+  </div>
 </div>
 
 <div class="scrim" id="scrim"></div>
 
 <main id="top">
-  <section class="hero" style="padding-top:56px;">
-    <div>
-      <p class="eyebrow hero-eyebrow">Handmade in Pakistan</p>
-      <h1>Elevate every look, <em>one eclipse at a time.</em></h1>
-      <p>Delicate arm cuffs, hair pins, bag charms and more — each piece hand-formed in small batches. Free shipping on orders over Rs. 5,000.</p>
-      <div class="hero-ctas">
-        <a href="#products" class="btn btn-primary" style="width:auto;">Shop the collection</a>
-        <a href="#collections" class="btn btn-outline">Browse categories</a>
-      </div>
-    </div>
-    <div class="orbit-stage" aria-hidden="true">
-      <div class="ring ring-1"></div>
-      <div class="ring ring-2"></div>
-      <div class="ring ring-3"></div>
-      <div class="orbit-dot-lg"></div>
-      <div class="orbit-dot-sm"></div>
-      <div class="eclipse-glow"></div>
-      <div class="eclipse-photo">
-        <img src="https://eclipsebyms.com/cdn/shop/files/0F2B7AC8-9E0A-4CCD-9B0F-16BB2CAEED77.jpg?v=1782044628&width=800" alt="Orbit armcuff, handmade by Eclipse by MS" loading="eager">
-      </div>
-    </div>
-  </section>
+  <section class="hero" style="padding-top:52px;">
+    <div class="sky" aria-hidden="true"></div>
+    <div>
+      <p class="eyebrow hero-eyebrow">✦ Handmade in Pakistan ✦</p>
+      <h1>Elevate every look, <em>one eclipse at a time.</em></h1>
+      <p>Delicate arm cuffs, hair pins, bag charms and more — each piece hand-formed in small batches. Free shipping on orders over Rs. 5,000, with Cash on Delivery available nationwide.</p>
+      <div class="hero-ctas">
+        <a href="#products" class="btn btn-hero">Shop the collection</a>
+        <a href="#collections" class="btn btn-outline">Browse categories</a>
+      </div>
+    </div>
+    <div class="orbit-stage" aria-hidden="true">
+      <div class="ring ring-1"></div>
+      <div class="ring ring-2"></div>
+      <div class="ring ring-3"></div>
+      <span class="orbit-star s1">✦</span>
+      <span class="orbit-star s2">☾</span>
+      <span class="orbit-star s3">✧</span>
+      <div class="eclipse-glow"></div>
+      <div class="frame-ring">
+        <div class="inner">
+          <img src="https://eclipsebyms.com/cdn/shop/files/0F2B7AC8-9E0A-4CCD-9B0F-16BB2CAEED77.jpg?v=1782044628&width=800" alt="Orbit armcuff, handmade by Eclipse by MH" loading="eager" width="440" height="440">
+        </div>
+      </div>
+    </div>
+  </section>
 
-  <div class="marquee-wrap" aria-hidden="true">
-    <div class="marquee">
-      <span>Arm cuffs</span><span>Bracelets</span><span>Necklaces</span><span>Earrings</span><span>Hair accessories</span><span>Bag pins</span><span>Hand accessories</span><span>Keychains</span><span>Phone charms</span><span>Bookmarks</span>
-      <span>Arm cuffs</span><span>Bracelets</span><span>Necklaces</span><span>Earrings</span><span>Hair accessories</span><span>Bag pins</span><span>Hand accessories</span><span>Keychains</span><span>Phone charms</span><span>Bookmarks</span>
-    </div>
-  </div>
+  <div class="marquee-wrap" aria-hidden="true">
+    <div class="marquee">
+      <span>Arm cuffs</span><span>Bracelets</span><span>Necklaces</span><span>Earrings</span><span>Hair accessories</span><span>Bag pins</span><span>Hand accessories</span><span>Keychains</span><span>Phone charms</span><span>Bookmarks</span>
+      <span>Arm cuffs</span><span>Bracelets</span><span>Necklaces</span><span>Earrings</span><span>Hair accessories</span><span>Bag pins</span><span>Hand accessories</span><span>Keychains</span><span>Phone charms</span><span>Bookmarks</span>
+    </div>
+  </div>
 
-  <section id="collections">
-    <div class="container section-head">
-      <h2>Shop by collection</h2>
-      <a href="#" class="see-all">View all →</a>
-    </div>
-    <div class="collection-scroll">
-      <div class="collection-card reveal">
-        <div class="thumb"><img src="https://eclipsebyms.com/cdn/shop/collections/IMG_9073_f1f5977d-27d2-46c5-be60-fc6e893370a0.jpg?v=1770192410&width=400" alt="Arm cuffs collection" loading="lazy"></div>
-        <div class="name">Arm cuffs</div>
-      </div>
-      <div class="collection-card reveal">
-        <div class="thumb"><img src="https://eclipsebyms.com/cdn/shop/collections/IMG_2527.jpg?v=1770210187&width=400" alt="Bracelet collection" loading="lazy"></div>
-        <div class="name">Bracelets</div>
-      </div>
-      <div class="collection-card reveal">
-        <div class="thumb"><img src="https://eclipsebyms.com/cdn/shop/collections/20ed6f43053e7ac16d71eccdd06d6ff3_e19af08e-3eee-4c22-8f66-eb473d0816bb.jpg?v=1770193026&width=400" alt="Necklaces collection" loading="lazy"></div>
-        <div class="name">Necklaces</div>
-      </div>
-      <div class="collection-card reveal">
-        <div class="thumb"><img src="https://eclipsebyms.com/cdn/shop/collections/IMG_2718.jpg?v=1770210383&width=400" alt="Earrings collection" loading="lazy"></div>
-        <div class="name">Earrings</div>
-      </div>
-      <div class="collection-card reveal">
-        <div class="thumb"><img src="https://eclipsebyms.com/cdn/shop/files/C5809BED-C9A7-4832-ADC5-5D52DCA0A433.jpg?v=1775461735&width=400" alt="Hair accessories collection" loading="lazy"></div>
-        <div class="name">Hair accessories</div>
-      </div>
-      <div class="collection-card reveal">
-        <div class="thumb"><img src="https://eclipsebyms.com/cdn/shop/files/93B3D48E-F2D3-4262-BDC9-56F63A98A599.jpg?v=1772128560&width=400" alt="Bag pins collection" loading="lazy"></div>
-        <div class="name">Bag pins</div>
-      </div>
-      <div class="collection-card reveal">
-        <div class="thumb"><img src="https://eclipsebyms.com/cdn/shop/files/B0F23AD0-E860-4FCA-87E8-8B3F9C033334.jpg?v=1772278559&width=400" alt="Hand accessories collection" loading="lazy"></div>
-        <div class="name">Hand accessories</div>
-      </div>
-      <div class="collection-card reveal">
-        <div class="thumb"><img src="https://eclipsebyms.com/cdn/shop/files/a5a168b801ada6ac414377803dd99b8a.jpg?v=1770141525&width=400" alt="Keychains collection" loading="lazy"></div>
-        <div class="name">Keychains</div>
-      </div>
-      <div class="collection-card reveal">
-        <div class="thumb"><img src="https://eclipsebyms.com/cdn/shop/collections/084C469C-E327-407D-AE55-9FDB55F01D29.jpg?v=1780002403&width=400" alt="Phone charms collection" loading="lazy"></div>
-        <div class="name">Phone charms</div>
-      </div>
-      <div class="collection-card reveal">
-        <div class="thumb"><img src="https://eclipsebyms.com/cdn/shop/files/13af9902ecc2b45fcb97c1ad4eb3e586.jpg?v=1772080723&width=400" alt="Bookmarks collection" loading="lazy"></div>
-        <div class="name">Bookmarks</div>
-      </div>
-    </div>
-  </section>
+  <section id="collections">
+    <div class="container section-head">
+      <h2>Shop by collection</h2>
+      <a href="#products" class="see-all">View all →</a>
+    </div>
+    <div class="collection-scroll" id="collectionScroll"></div>
+  </section>
 
-  <<section id="products">
-  <div class="container section-head">
-    <h2>Featured pieces</h2>
-    <a href="#" class="see-all">See full catalog →</a>
-  </div>
-  
-  <div class="grid" id="productGrid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; padding: 20px 0;">
-    
-    <!-- PRODUCT 1: Orbit Arm Cuff -->
-    <div class="product-card" style="border: 1px solid #eee; padding: 15px; border-radius: 8px; text-align: center; background: #fff;">
-      <img alt="Orbit Arm Cuff" src="https://eclipsebyms.com/cdn/shop/files/0F2B7AC8-9E0A-4CCD-9B0F-16BB2CAEED77.jpg?v=1782044628&width=400" style="width: 100%; height: auto; border-radius: 4px;">
-      <h3 style="margin: 10px 0 5px 0; font-size: 1.2rem;">Orbit Arm Cuff</h3>
-      <p style="color: #666; margin: 0 0 10px 0;">Rs. 1,800</p>
-      <!-- Connected to your real cart system -->
-      <button onclick="addToCart('Orbit Arm Cuff', 1800, 'https://eclipsebyms.com/cdn/shop/files/0F2B7AC8-9E0A-4CCD-9B0F-16BB2CAEED77.jpg?v=1782044628&width=400')" class="btn btn-primary" style="width: 100%; padding: 10px; cursor: pointer;">Add to Cart</button>
-    </div>
+  <section id="products">
+    <div class="container section-head">
+      <h2>Featured pieces</h2>
+      <a href="#" class="see-all" id="clearFilter">Reset filter →</a>
+    </div>
+    <div class="filter-row" id="filterRow"></div>
+    <div class="grid" id="productGrid"></div>
+  </section>
 
-    <!-- PRODUCT 2: Celestial Bag Pin -->
-    <div class="product-card" style="border: 1px solid #eee; padding: 15px; border-radius: 8px; text-align: center; background: #fff;">
-      <img alt="Celestial Bag Pin" src="https://eclipsebyms.com/cdn/shop/files/93B3D48E-F2D3-4262-BDC9-56F63A98A599.jpg?v=1772128560&width=400" style="width: 100%; height: auto; border-radius: 4px;">
-      <h3 style="margin: 10px 0 5px 0; font-size: 1.2rem;">Celestial Bag Pin</h3>
-      <p style="color: #666; margin: 0 0 10px 0;">Rs. 1,200</p>
-      <!-- Connected to your real cart system -->
-      <button onclick="addToCart('Celestial Bag Pin', 1200, 'https://eclipsebyms.com/cdn/shop/files/93B3D48E-F2D3-4262-BDC9-56F63A98A599.jpg?v=1772128560&width=400')" class="btn btn-primary" style="width: 100%; padding: 10px; cursor: pointer;">Add to Cart</button>
-    </div>
+  <section>
+    <div class="container why-strip">
+      <div class="why-item reveal"><span class="glyph">☾</span><h3>Handmade in small batches</h3><p>Every piece formed by hand, no two exactly alike.</p></div>
+      <div class="why-item reveal"><span class="glyph">✦</span><h3>Free shipping over Rs. 5,000</h3><p>Delivered nationwide across Pakistan.</p></div>
+      <div class="why-item reveal"><span class="glyph">📦</span><h3>Cash on Delivery</h3><p>Pay when your order arrives at your door.</p></div>
+      <div class="why-item reveal"><span class="glyph">💬</span><h3>Order on WhatsApp</h3><p>Checkout in seconds, no account needed.</p></div>
+    </div>
+  </section>
 
-  </div>
-</section>
-
-    <!-- PRODUCT 2 -->
-    <div class="product-card" style="border: 1px solid #eee; padding: 15px; border-radius: 8px; text-align: center;">
-      <img alt="Celestial Bag Pin" src="https://eclipsebyms.com/cdn/shop/files/93B3D48E-F2D3-4262-BDC9-56F63A98A599.jpg?v=1772128560&width=400" style="width: 100%; height: auto; border-radius: 4px;">
-      <h3 style="margin: 10px 0 5px 0; font-size: 1.2rem;">Celestial Bag Pin</h3>
-      <p style="color: #666; margin: 0 0 10px 0;">Rs. 1,200</p>
-      <button onclick="alert('Added to cart!')" style="background: #000; color: #fff; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer; width: 100%;">Add to Cart</button>
-    </div>
-
-  </div>
-</section>
-
-  <section style="padding-top:20px;">
-    <div class="newsletter">
-      <h2>Join the orbit</h2>
-      <p>Get updates, offers and first access to new drops.</p>
-      <form class="newsletter-form" onsubmit="event.preventDefault(); this.querySelector('button').textContent='Subscribed ✓';">
-        <input type="email" placeholder="Your email address" required aria-label="Email address">
-        <button type="submit">Subscribe</button>
-      </form>
-    </div>
-  </section>
+  <section style="padding-top:10px;">
+    <div class="newsletter">
+      <div class="sky" aria-hidden="true"></div>
+      <h2>Join the orbit</h2>
+      <p>Get updates, offers and first access to new drops.</p>
+      <form class="newsletter-form" onsubmit="event.preventDefault(); this.querySelector('button').textContent='Subscribed ✓';">
+        <input type="email" placeholder="Your email address" required aria-label="Email address">
+        <button type="submit">Subscribe</button>
+      </form>
+    </div>
+  </section>
 </main>
 
 <footer>
-  <div class="container">
-    <div class="footer-grid">
-      <div>
-        <div class="footer-logo">Eclipse by MS</div>
-        <p>Handmade accessories to elevate every look. Based in Pakistan.</p>
-        <p style="margin-top:14px;">✉️ eclipsebyms@gmail.com</p>
-      </div>
-      <div>
-        <h4>Shop</h4>
-        <ul>
-          <li><a href="#collections">Arm cuffs</a></li>
-          <li><a href="#collections">Necklaces</a></li>
-          <li><a href="#collections">Earrings</a></li>
-          <li><a href="#collections">Hair accessories</a></li>
-          <li><a href="#products">All products</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Help</h4>
-        <ul>
-          <li><a href="#">Contact</a></li>
-          <li><a href="#">Shipping</a></li>
-          <li><a href="#">Returns</a></li>
-          <li><a href="#">Privacy policy</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Stay connected</h4>
-        <ul>
-          <li><a href="#">Instagram</a></li>
-          <li><a href="#">TikTok</a></li>
-          <li><a href="#">Facebook</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <span>© 2026 Eclipse by MS. All rights reserved.</span>
-      <span>Terms &amp; Policies</span>
-    </div>
-  </div>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">☾ Eclipse by MH</div>
+        <p>Handmade accessories to elevate every look. Based in Pakistan. Cash on Delivery available nationwide.</p>
+        <p style="margin-top:14px;">✉️ eclipsebyms@gmail.com</p>
+        <p style="margin-top:4px;">💬 WhatsApp: +92 342 5858425</p>
+      </div>
+      <div>
+        <h4>Shop</h4>
+        <ul id="footerShopList"></ul>
+      </div>
+      <div>
+        <h4>Help</h4>
+        <ul>
+          <li><a href="#">Contact</a></li>
+          <li><a href="#">Shipping</a></li>
+          <li><a href="#">Returns</a></li>
+          <li><a href="#">Privacy policy</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Stay connected</h4>
+        <ul>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">TikTok</a></li>
+          <li><a href="#">Facebook</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Eclipse by MH. All rights reserved.</span>
+      <span>Terms &amp; Policies</span>
+    </div>
+  </div>
 </footer>
+
+<a class="wa-float" id="waFloat" href="#" aria-label="Chat on WhatsApp" target="_blank" rel="noopener">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2.05 22l5.25-1.38a9.87 9.87 0 0 0 4.74 1.21h.01c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm5.8 14.15c-.24.68-1.4 1.3-1.93 1.38-.5.08-1.12.11-1.8-.11-.42-.13-.96-.3-1.65-.6-2.9-1.25-4.8-4.17-4.94-4.36-.15-.2-1.18-1.57-1.18-3 0-1.42.75-2.12 1.01-2.41.27-.28.58-.35.78-.35.2 0 .39 0 .56.01.18.01.42-.07.65.5.24.6.83 2.06.9 2.21.07.15.12.33.02.53-.09.2-.14.32-.28.5-.14.17-.29.38-.42.51-.14.14-.28.29-.12.57.16.28.72 1.19 1.55 1.93 1.06.95 1.96 1.24 2.24 1.38.28.14.44.12.61-.07.16-.19.7-.81.89-1.09.19-.28.37-.23.62-.14.26.1 1.63.77 1.91.91.28.14.47.21.53.33.07.12.07.68-.17 1.37Z"/></svg>
+</a>
 
 <script>
 (function(){
-  "use strict";
+  "use strict";
 
-  // ⚠️ CONFIGURATION: Put your phone number below!
-  // Use country code (92), then your number. NO spaces, dashes, or + signs.
-  var WHATSAPP_PHONE_NUMBER = "923425858425";
+  var WHATSAPP_PHONE_NUMBER = "923425858425";
 
-  var products = [
-    {id:'lily-butterfly', name:'Lily butterfly armcuff', price:1600, img:'https://eclipsebyms.com/cdn/shop/files/C616A6F5-8FA8-4196-AA2C-17EA030B84B9.jpg?v=1782810113&width=500'},
-    {id:'orbit', name:'Orbit armcuff', price:1000, img:'https://eclipsebyms.com/cdn/shop/files/0F2B7AC8-9E0A-4CCD-9B0F-16BB2CAEED77.jpg?v=1782044628&width=500'},
-    {id:'pink-crystal-butterfly', n
-     
+  var categories = [
+    {id:'arm-cuffs', name:'Arm cuffs', img:'https://eclipsebyms.com/cdn/shop/collections/IMG_9073_f1f5977d-27d2-46c5-be60-fc6e893370a0.jpg?v=1770192410&width=400'},
+    {id:'bracelets', name:'Bracelets', img:'https://eclipsebyms.com/cdn/shop/collections/IMG_2527.jpg?v=1770210187&width=400'},
+    {id:'necklaces', name:'Necklaces', img:'https://eclipsebyms.com/cdn/shop/collections/20ed6f43053e7ac16d71eccdd06d6ff3_e19af08e-3eee-4c22-8f66-eb473d0816bb.jpg?v=1770193026&width=400'},
+    {id:'earrings', name:'Earrings', img:'https://eclipsebyms.com/cdn/shop/collections/IMG_2718.jpg?v=1770210383&width=400'},
+    {id:'hair', name:'Hair accessories', img:'https://eclipsebyms.com/cdn/shop/files/C5809BED-C9A7-4832-ADC5-5D52DCA0A433.jpg?v=1775461735&width=400'},
+    {id:'bag-pins', name:'Bag pins', img:'https://eclipsebyms.com/cdn/shop/files/93B3D48E-F2D3-4262-BDC9-56F63A98A599.jpg?v=1772128560&width=400'},
+    {id:'hand', name:'Hand accessories', img:'https://eclipsebyms.com/cdn/shop/files/B0F23AD0-E860-4FCA-87E8-8B3F9C033334.jpg?v=1772278559&width=400'},
+    {id:'keychains', name:'Keychains', img:'https://eclipsebyms.com/cdn/shop/files/a5a168b801ada6ac414377803dd99b8a.jpg?v=1770141525&width=400'},
+    {id:'phone-charms', name:'Phone charms', img:'https://eclipsebyms.com/cdn/shop/collections/084C469C-E327-407D-AE55-9FDB55F01D29.jpg?v=1780002403&width=400'},
+    {id:'bookmarks', name:'Bookmarks', img:'https://eclipsebyms.com/cdn/shop/files/13af9902ecc2b45fcb97c1ad4eb3e586.jpg?v=1772080723&width=400'}
+  ];
+
+  var products = [
+    {id:'lily-butterfly', name:'Lily butterfly armcuff', price:1600, cat:'arm-cuffs', img:'https://eclipsebyms.com/cdn/shop/files/C616A6F5-8FA8-4196-AA2C-17EA030B84B9.jpg?v=1782810113&width=500'},
+    {id:'orbit', name:'Orbit armcuff', price:1000, cat:'arm-cuffs', img:'https://eclipsebyms.com/cdn/shop/files/0F2B7AC8-9E0A-4CCD-9B0F-16BB2CAEED77.jpg?v=1782044628&width=500'},
+    {id:'pink-crystal-butterfly', name:'Pink crystal butterfly bag pin', price:1200, cat:'bag-pins', img:'https://eclipsebyms.com/cdn/shop/files/93B3D48E-F2D3-4262-BDC9-56F63A98A599.jpg?v=1772128560&width=500'},
+    {id:'charm-bracelet', name:'Moonlit charm bracelet', price:1350, cat:'bracelets', img:'https://eclipsebyms.com/cdn/shop/collections/IMG_2527.jpg?v=1770210187&width=500'},
+    {id:'orbit-necklace', name:'Orbit pendant necklace', price:1450, cat:'necklaces', img:'https://eclipsebyms.com/cdn/shop/collections/20ed6f43053e7ac16d71eccdd06d6ff3_e19af08e-3eee-4c22-8f66-eb473d0816bb.jpg?v=1770193026&width=500'},
+    {id:'starlight-earrings', name:'Starlight drop earrings', price:900, cat:'earrings', img:'https://eclipsebyms.com/cdn/shop/collections/IMG_2718.jpg?v=1770210383&width=500'},
+    {id:'crescent-hairpin', name:'Crescent moon hairpin', price:750, cat:'hair', img:'https://eclipsebyms.com/cdn/shop/files/C5809BED-C9A7-4832-ADC5-5D52DCA0A433.jpg?v=1775461735&width=500'},
+    {id:'stacked-rings', name:'Stacked hand rings set', price:1100, cat:'hand', img:'https://eclipsebyms.com/cdn/shop/files/B0F23AD0-E860-4FCA-87E8-8B3F9C033334.jpg?v=1772278559&width=500'},
+    {id:'eclipse-keychain', name:'Eclipse charm keychain', price:850, cat:'keychains', img:'https://eclipsebyms.com/cdn/shop/files/a5a168b801ada6ac414377803dd99b8a.jpg?v=1770141525&width=500'},
+    {id:'star-phone-charm', name:'Star cluster phone charm', price:800, cat:'phone-charms', img:'https://eclipsebyms.com/cdn/shop/collections/084C469C-E327-407D-AE55-9FDB55F01D29.jpg?v=1780002403&width=500'},
+    {id:'moon-bookmark', name:'Moon phase bookmark', price:700, cat:'bookmarks', img:'https://eclipsebyms.com/cdn/shop/files/13af9902ecc2b45fcb97c1ad4eb3e586.jpg?v=1772080723&width=500'}
+  ];
+
+  var catMap = {};
+  categories.forEach(function(c){ catMap[c.id] = c.name; });
+
+  var cart = [];
+  var activeFilter = 'all';
+
+  function init(){
+    renderSky();
+    renderCollections();
+    renderMenu();
+    renderFilters();
+    renderProducts();
+    renderFooterShop();
+    setupEventListeners();
+    updateCartUI();
+    setupReveal();
+    setupHeaderScroll();
+  }
+
+  /* ---- decorative floating stars/moons, generated once, cheap ---- */
+  function renderSky(){
+    var glyphs = ['✦','✧','☾','✶'];
+    document.querySelectorAll('.sky').forEach(function(sky){
+      var frag = document.createDocumentFragment();
+      var count = sky.closest('.hero') ? 14 : 8;
+      for(var i=0;i<count;i++){
+        var el = document.createElement('span');
+        var g = glyphs[i % glyphs.length];
+        el.className = 'glyph' + (g === '☾' ? ' moon' : '');
+        el.textContent = g;
+        el.style.top = (Math.random()*90)+'%';
+        el.style.left = (Math.random()*94)+'%';
+        el.style.fontSize = (0.6 + Math.random()*1.1)+'rem';
+        el.style.animationDelay = (Math.random()*4)+'s';
+        frag.appendChild(el);
+      }
+      sky.appendChild(frag);
+    });
+  }
+
+  function ringFrame(img, alt){
+    return '<div class="ring-frame"><div class="rf-inner"><img src="'+img+'" alt="'+alt+'" loading="lazy" width="200" height="200"></div></div>';
+  }
+
+  function renderCollections(){
+    var wrap = document.getElementById('collectionScroll');
+    wrap.innerHTML = categories.map(function(c){
+      return '<div class="collection-card reveal" data-cat="'+c.id+'">'+ringFrame(c.img, c.name+' collection')+'<div class="name">'+c.name+'</div></div>';
+    }).join('');
+  }
+
+  function renderMenu(){
+    var grid = document.getElementById('menuCatGrid');
+    grid.innerHTML = categories.map(function(c){
+      return '<a href="#products" class="menu-cat" data-cat="'+c.id+'">'+ringFrame(c.img, c.name)+'<span class="cname">'+c.name+'</span></a>';
+    }).join('');
+  }
+
+  function renderFilters(){
+    var row = document.getElementById('filterRow');
+    var chips = '<button class="filter-chip active" data-cat="all">All pieces</button>';
+    chips += categories.map(function(c){ return '<button class="filter-chip" data-cat="'+c.id+'">'+c.name+'</button>'; }).join('');
+    row.innerHTML = chips;
+  }
+
+  function renderProducts(){
+    var grid = document.getElementById('productGrid');
+    var list = activeFilter === 'all' ? products : products.filter(function(p){ return p.cat === activeFilter; });
+    grid.innerHTML = list.map(function(p){
+      return '<div class="card reveal in">'+
+        '<div class="card-media"><button class="wishlist" aria-label="Save to wishlist"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--purple)" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8Z"/></svg></button>'+
+        '<div class="media-inner"><img src="'+p.img+'" alt="'+p.name+'" loading="lazy" width="300" height="300"></div></div>'+
+        '<div class="card-body"><div class="cat-tag">'+catMap[p.cat]+'</div><div class="name">'+p.name+'</div><div class="price">Rs. '+p.price.toLocaleString()+'</div>'+
+        '<button class="add-btn" data-id="'+p.id+'">Add to cart</button></div></div>';
+    }).join('');
+  }
+
+  function renderFooterShop(){
+    var ul = document.getElementById('footerShopList');
+    ul.innerHTML = categories.slice(0,5).map(function(c){
+      return '<li><a href="#products" data-cat="'+c.id+'">'+c.name+'</a></li>';
+    }).join('');
+  }
+
+  function setFilter(cat){
+    activeFilter = cat;
+    document.querySelectorAll('.filter-chip').forEach(function(ch){
+      ch.classList.toggle('active', ch.getAttribute('data-cat') === cat);
+    });
+    renderProducts();
+  }
+
+  function setupEventListeners(){
+    document.addEventListener('click', function(e){
+      var addBtn = e.target.closest('.add-btn');
+      if(addBtn){ addToCart(addBtn.getAttribute('data-id')); return; }
+
+      var wish = e.target.closest('.wishlist');
+      if(wish){ wish.classList.toggle('active'); return; }
+
+      var chip = e.target.closest('.filter-chip');
+      if(chip){ setFilter(chip.getAttribute('data-cat')); return; }
+
+      var catLink = e.target.closest('[data-cat]');
+      if(catLink && (catLink.classList.contains('menu-cat') || catLink.classList.contains('collection-card') || catLink.tagName === 'A')){
+        var cat = catLink.getAttribute('data-cat');
+        if(cat){
+          setFilter(cat);
+          closeDrawers();
+        }
+      }
+
+      var qtyBtn = e.target.closest('.qty-btn');
+      if(qtyBtn){ changeQty(qtyBtn.getAttribute('data-id'), parseInt(qtyBtn.getAttribute('data-delta'),10)); return; }
+
+      var rm = e.target.closest('.cl-remove');
+      if(rm){ removeFromCart(rm.getAttribute('data-id')); return; }
+    });
+
+    var clearFilter = document.getElementById('clearFilter');
+    clearFilter.addEventListener('click', function(e){ e.preventDefault(); setFilter('all'); });
+
+    var menuBtn = document.getElementById('menuBtn');
+    var menuDrawer = document.getElementById('menuDrawer');
+    var menuClose = document.getElementById('menuClose');
+    var cartBtn = document.getElementById('cartBtn');
+    var cartDrawer = document.getElementById('cartDrawer');
+    var cartClose = document.getElementById('cartClose');
+    var scrim = document.getElementById('scrim');
+
+    menuBtn.addEventListener('click', function(){
+      menuDrawer.classList.add('open'); scrim.classList.add('show');
+      menuBtn.classList.add('active'); menuBtn.setAttribute('aria-expanded','true');
+    });
+    menuClose.addEventListener('click', closeDrawers);
+    cartBtn.addEventListener('click', function(){ cartDrawer.classList.add('open'); scrim.classList.add('show'); });
+    cartClose.addEventListener('click', closeDrawers);
+    scrim.addEventListener('click', closeDrawers);
+
+    document.getElementById('waCheckout').addEventListener('click', checkoutWhatsApp);
+    document.getElementById('waFloat').addEventListener('click', function(e){
+      e.preventDefault();
+      var msg = "Hi Eclipse by MH! I'd like to ask about your pieces.";
+      window.open('https://wa.me/'+WHATSAPP_PHONE_NUMBER+'?text='+encodeURIComponent(msg), '_blank');
+    });
+  }
+
+  function closeDrawers(){
+    document.getElementById('menuDrawer').classList.remove('open');
+    document.getElementById('cartDrawer').classList.remove('open');
+    document.getElementById('scrim').classList.remove('show');
+    document.getElementById('menuBtn').classList.remove('active');
+    document.getElementById('menuBtn').setAttribute('aria-expanded','false');
+  }
+
+  function addToCart(id){
+    var item = products.find(function(p){ return p.id === id; });
+    if(!item) return;
+    var cartItem = cart.find(function(c){ return c.id === id; });
+    if(cartItem){ cartItem.qty++; } else { cart.push({id:item.id, name:item.name, price:item.price, img:item.img, qty:1}); }
+    updateCartUI();
+    var cartDrawer = document.getElementById('cartDrawer');
+    var scrim = document.getElementById('scrim');
+    cartDrawer.classList.add('open'); scrim.classList.add('show');
+  }
+
+  function changeQty(id, delta){
+    var item = cart.find(function(c){ return c.id === id; });
+    if(!item) return;
+    item.qty += delta;
+    if(item.qty <= 0){ cart = cart.filter(function(c){ return c.id !== id; }); }
+    updateCartUI();
+  }
+
+  function removeFromCart(id){
+    cart = cart.filter(function(c){ return c.id !== id; });
+    updateCartUI();
+  }
+
+  function updateCartUI(){
+    var body = document.getElementById('cartBody');
+    var foot = document.getElementById('cartFoot');
+    var count = document.getElementById('cartCount');
+    var subtotalEl = document.getElementById('cartSubtotal');
+
+    var totalItems = cart.reduce(function(acc, c){ return acc + c.qty; }, 0);
+    count.textContent = totalItems;
+    count.classList.add('bump');
+    setTimeout(function(){ count.classList.remove('bump'); }, 400);
+
+    if(cart.length === 0){
+      body.innerHTML = '<div class="cart-empty"><div class="moon-ring">☾</div><p>Your cart is empty.<br>Start exploring the eclipse.</p></div>';
+      foot.style.display = 'none';
+    } else {
+      var subtotal = cart.reduce(function(acc, c){ return acc + (c.price * c.qty); }, 0);
+      subtotalEl.textContent = 'Rs. ' + subtotal.toLocaleString();
+      body.innerHTML = cart.map(function(c){
+        return '<div class="cart-line">'+
+          '<img src="'+c.img+'" alt="'+c.name+'">'+
+          '<div style="flex:1;"><div class="cl-name">'+c.name+'</div><div class="cl-price">Rs. '+c.price.toLocaleString()+' x '+c.qty+'</div>'+
+          '<div class="cl-qty">'+
+            '<button class="qty-btn" data-id="'+c.id+'" data-delta="-1" aria-label="Decrease quantity">–</button>'+
+            '<span>'+c.qty+'</span>'+
+            '<button class="qty-btn" data-id="'+c.id+'" data-delta="1" aria-label="Increase quantity">+</button>'+
+            '<span class="cl-remove" data-id="'+c.id+'" role="button">remove</span>'+
+          '</div></div></div>';
+      }).join('');
+      foot.style.display = 'block';
+    }
+  }
+
+  function checkoutWhatsApp(){
+    if(cart.length === 0) return;
+    var cod = document.getElementById('codCheck').checked;
+    var subtotal = cart.reduce(function(acc, c){ return acc + (c.price * c.qty); }, 0);
+    var lines = cart.map(function(c){ return '• ' + c.name + ' x' + c.qty + ' — Rs. ' + (c.price*c.qty).toLocaleString(); });
+    var msg = "Hi Eclipse by MH! I'd like to order:\n\n" + lines.join('\n') +
+      "\n\nSubtotal: Rs. " + subtotal.toLocaleString() +
+      "\nPayment method: " + (cod ? "Cash on Delivery" : "To be discussed") +
+      "\n\nPlease confirm availability and delivery details. Thank you!";
+    window.open('https://wa.me/'+WHATSAPP_PHONE_NUMBER+'?text='+encodeURIComponent(msg), '_blank');
+  }
+
+  function setupReveal(){
+    var els = document.querySelectorAll('.reveal:not(.in)');
+    if(!('IntersectionObserver' in window)){
+      els.forEach(function(el){ el.classList.add('in'); });
+      return;
+    }
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){ entry.target.classList.add('in'); io.unobserve(entry.target); }
+      });
+    }, {threshold:.12});
+    els.forEach(function(el){ io.observe(el); });
+  }
+
+  function setupHeaderScroll(){
+    var header = document.getElementById('siteHeader');
+    var ticking = false;
+    window.addEventListener('scroll', function(){
+      if(!ticking){
+        requestAnimationFrame(function(){
+          header.classList.toggle('scrolled', window.scrollY > 8);
+          ticking = false;
+        });
+        ticking = true;
+      }
+    }, {passive:true});
+  }
+
+  document.addEventListener('DOMContentLoaded', init);
+})();
+</script>
+</body>
+</html>
